@@ -3,92 +3,831 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Taha Asan | LinguaLink Lite</title>
+        <title>Taha S. Asan — Full Stack AI Engineer</title>
+        <meta
+            name="description"
+            content="Taha S. Asan — RAG sistemleri, LangGraph ajanları ve uçtan uca LLM ürünleri geliştiren Full Stack AI Engineer. İstanbul."
+        />
+        <meta name="theme-color" content="#07080b" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Taha S. Asan — Full Stack AI Engineer" />
+        <meta
+            property="og:description"
+            content="RAG, LLM ajanları ve full-stack AI ürünleri. Projeler, yaklaşım ve iletişim."
+        />
+        <meta property="og:url" content="https://tahaasann.github.io/" />
+        <meta property="og:image" content="https://github.com/tahaasann.png" />
         <link rel="icon" href="real_photos.ico" type="image/x-icon" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
             rel="stylesheet"
         />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-        />
-        <link rel="stylesheet" href="./css/style.css" />
+        <link rel="stylesheet" href="assets/css/site.css" />
+        <link rel="stylesheet" href="assets/css/home.css" />
     </head>
     <body>
-        <header class="main-header">
-            <nav class="navbar">
-                <div class="nav-container">
-                    <a href="index.html" class="nav-logo">@tahaasann</a>
-                    <ul class="nav-menu">
-                        <li class="nav-item">
-                            <a href="./html/learn-english.html" class="nav-link"
-                                >Öğren</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a href="./html/sessions.html" class="nav-link"
-                                >Kaydedilenler</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a href="./html/test.html" class="nav-link">Test</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="./html/review.html" class="nav-link"
-                                >Tekrar</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a href="./html/pomodoro.html" class="nav-link"
-                                >Pomodoro</a
-                            >
-                        </li>
-                    </ul>
+        <!-- İkon seti -->
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <symbol id="i-gh" viewBox="0 0 16 16">
+                <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"
+                />
+            </symbol>
+            <symbol id="i-in" viewBox="0 0 24 24">
+                <path
+                    fill="currentColor"
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+                />
+            </symbol>
+            <symbol id="i-x" viewBox="0 0 24 24">
+                <path
+                    fill="currentColor"
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                />
+            </symbol>
+            <symbol id="i-arrow" viewBox="0 0 24 24">
+                <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7 17L17 7M8 7h9v9"
+                />
+            </symbol>
+            <symbol id="i-down" viewBox="0 0 24 24">
+                <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M12 5v14M6 13l6 6 6-6"
+                />
+            </symbol>
+            <symbol id="i-db" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <ellipse cx="12" cy="5.5" rx="8" ry="2.8" />
+                    <path d="M4 5.5v6.5c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8V5.5" />
+                    <path d="M4 12v6.5c0 1.55 3.58 2.8 8 2.8s8-1.25 8-2.8V12" />
+                </g>
+            </symbol>
+            <symbol id="i-search" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.6-3.6M11 8v6M8 11h6" />
+                </g>
+            </symbol>
+            <symbol id="i-chat" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 14.5a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />
+                    <path d="M8.5 9.5h7M8.5 12.5h4" />
+                </g>
+            </symbol>
+            <symbol id="i-store" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 3L3.5 7v12a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2V7L18 3z" />
+                    <path d="M3.5 7h17M15.5 11a3.5 3.5 0 0 1-7 0" />
+                </g>
+            </symbol>
+            <symbol id="i-globe" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3a14 14 0 0 1 3.6 9A14 14 0 0 1 12 21a14 14 0 0 1-3.6-9A14 14 0 0 1 12 3z" />
+                </g>
+            </symbol>
+            <symbol id="i-cap" viewBox="0 0 24 24">
+                <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 9.5L12 4.5 2 9.5l10 5 10-5z" />
+                    <path d="M6 11.5v5c3.3 2.7 8.7 2.7 12 0v-5M22 9.5v5" />
+                </g>
+            </symbol>
+        </svg>
+
+        <div class="bg-fx" aria-hidden="true">
+            <div class="glow g1"></div>
+            <div class="glow g2"></div>
+        </div>
+
+        <!-- ================= NAV ================= -->
+        <header class="nav" id="nav">
+            <div class="container">
+                <a href="#top" class="brand" aria-label="Taha S. Asan — ana sayfa">
+                    <span class="brand-mark">TA</span>
+                    <span>Taha S. Asan <small>/ AI Engineer</small></span>
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#projeler" data-i18n="nav.projects">Projeler</a></li>
+                    <li><a href="#yaklasim" data-i18n="nav.approach">Yaklaşım</a></li>
+                    <li><a href="#yetenekler" data-i18n="nav.skills">Yetenekler</a></li>
+                    <li><a href="#yolculuk" data-i18n="nav.journey">Yolculuk</a></li>
+                    <li><a href="#araclar" data-i18n="nav.tools">Araçlar</a></li>
+                    <li><a href="#iletisim" data-i18n="nav.contact">İletişim</a></li>
+                </ul>
+                <div class="nav-right">
+                    <div class="lang-toggle" role="group" aria-label="Dil / Language">
+                        <button type="button" data-lang="tr" class="on">TR</button>
+                        <button type="button" data-lang="en">EN</button>
+                    </div>
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
                 </div>
-            </nav>
+            </div>
         </header>
 
-        <main class="main-content">
-            <section class="hero-section">
-                <div class="hero-content">
-                    <h1 class="hero-title">LinguaLink Lite'a Hoş Geldiniz</h1>
-                    <p class="hero-subtitle">
-                        Kişisel İngilizce Öğrenme ve Tekrar Yardımcınız
-                    </p>
-                    <a href="./html/learn-english.html" class="hero-button"
-                        >Şimdi Öğrenmeye Başla</a
-                    >
+        <main id="top">
+            <!-- ================= HERO ================= -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-grid">
+                        <div>
+                            <span class="pill reveal"
+                                ><span class="dot"></span
+                                ><span data-i18n="hero.status">İş tekliflerine açık · İstanbul · Hibrit</span></span
+                            >
+                            <div class="hero-name reveal">
+                                <img
+                                    class="avatar"
+                                    src="https://github.com/tahaasann.png?size=120"
+                                    alt="Taha S. Asan"
+                                    width="52"
+                                    height="52"
+                                    loading="eager"
+                                />
+                                <div>
+                                    <strong>Taha S. Asan</strong>
+                                    <span>Full Stack AI Engineer · RAG · LLMOps</span>
+                                </div>
+                            </div>
+                            <h1 class="reveal" data-i18n="hero.title">
+                                LLM'leri demodan çıkarıp <span class="grad-text">güvenilir ürünlere</span> dönüştürüyorum.
+                            </h1>
+                            <p class="hero-sub reveal" data-i18n="hero.sub">
+                                RAG hatları, LangGraph tabanlı ajanlar ve uçtan uca full-stack AI uygulamaları
+                                geliştiriyorum. Odağım; ölçülebilir cevap kalitesi, asenkron ve sağlam backend'ler, sade
+                                ve hızlı arayüzler.
+                            </p>
+                            <div class="hero-cta reveal">
+                                <a href="#projeler" class="btn btn-primary"
+                                    ><span data-i18n="hero.cta">Projeleri incele</span>
+                                    <svg><use href="#i-down" /></svg
+                                ></a>
+                                <a
+                                    href="https://www.linkedin.com/in/tahaasann/"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn"
+                                    ><svg><use href="#i-in" /></svg> LinkedIn</a
+                                >
+                                <a
+                                    href="https://github.com/tahaasann"
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="btn icon-link"
+                                    aria-label="GitHub"
+                                    ><svg><use href="#i-gh" /></svg
+                                ></a>
+                            </div>
+                        </div>
+
+                        <div class="trace reveal" aria-label="Örnek ajan izi">
+                            <div class="trace-bar">
+                                <i></i><i></i><i></i>
+                                <span>contextforge — agent trace</span>
+                            </div>
+                            <div class="trace-body" id="trace">
+                                <div class="trace-line trace-cmd">
+                                    <span class="p">$</span
+                                    ><span class="v">contextforge ask "What's our refund policy?"</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k">supervisor</span><span class="v"><span class="a">→</span> rag_agent</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k">retrieve</span><span class="v">dense + bm25 · RRF fusion</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k">qdrant</span><span class="v">hybrid search · top-k chunks</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k">generate</span><span class="v">grounded answer · SSE stream</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k">eval_agent</span><span class="v">LLM judge · groundedness</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="k ok">✓ done</span><span class="v">answer + evaluation score</span>
+                                </div>
+                                <div class="trace-line">
+                                    <span class="p">$</span><span class="v"><span class="caret"></span></span>
+                                </div>
+                            </div>
+                            <div class="trace-foot">
+                                <span class="tag">FastAPI</span><span class="tag">LangGraph</span
+                                ><span class="tag">Qdrant</span><span class="tag">OpenAI</span
+                                ><span class="tag">SSE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="facts reveal">
+                        <div class="fact">
+                            <b>RAG · Agents</b>
+                            <span data-i18n="facts.focus">Ana odak</span>
+                        </div>
+                        <div class="fact">
+                            <b>Python + TS</b>
+                            <span data-i18n="facts.stack">Uçtan uca stack</span>
+                        </div>
+                        <div class="fact">
+                            <b>60+</b>
+                            <span data-i18n="facts.repos">Açık kaynak repo</span>
+                        </div>
+                        <div class="fact">
+                            <b data-i18n="facts.eduB">KTÜ</b>
+                            <span data-i18n="facts.edu">Bilgisayar Mühendisliği</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="hero-features">
-                    <div class="feature-card">
-                        <i class="fas fa-list-check"></i>
-                        <h3>Genel Tekrar</h3>
-                        <p>
-                            Tüm eşleşmelerinizi tek bir yerde listeleyin ve
-                            tekrar edin.
-                        </p>
+            </section>
+
+            <!-- ================= PROJELER ================= -->
+            <section class="section" id="projeler">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <div>
+                            <div class="eyebrow" data-i18n="projects.eyebrow">01 · Seçilmiş işler</div>
+                            <h2 class="h2" data-i18n="projects.title">AI mühendisliği projeleri</h2>
+                            <p class="lead" data-i18n="projects.lead">
+                                Hedefim doğrultusunda seçtiğim işler: üretim kalitesinde RAG, ajan orkestrasyonu ve
+                                gerçek kullanıcıya dokunan full-stack AI ürünleri.
+                            </p>
+                        </div>
+                        <a href="https://github.com/tahaasann?tab=repositories" target="_blank" rel="noopener" class="btn btn-sm"
+                            ><span data-i18n="projects.all">Tüm repolar</span> <svg><use href="#i-arrow" /></svg
+                        ></a>
                     </div>
-                    <div class="feature-card">
-                        <i class="fas fa-vial-circle-check"></i>
-                        <h3>Kendini Test Et</h3>
-                        <p>
-                            Kaydettiğiniz ifadelerle oluşturulan testlerle
-                            bilginizi ölçün.
-                        </p>
+
+                    <div class="projects">
+                        <!-- ContextForge -->
+                        <article class="card project flagship reveal">
+                            <div>
+                                <div class="project-top">
+                                    <div class="project-icon"><svg><use href="#i-db" /></svg></div>
+                                    <span class="badge" data-i18n="p.flag">Amiral gemisi</span>
+                                </div>
+                                <h3>ContextForge</h3>
+                                <p class="kicker">Production-grade RAG · Python 3.13</p>
+                                <p class="desc" data-i18n="p.cf.desc">
+                                    Soruları cevaplamakla kalmayan, verdiği her cevabın kaynak belgelere ne kadar
+                                    dayandığını da puanlayan bir RAG platformu. Her mimari karar bilinçli, her kütüphane
+                                    alternatiflerine karşı gerekçelendirilmiş.
+                                </p>
+                                <ul class="points">
+                                    <li data-i18n="p.cf.1">
+                                        Hibrit arama: OpenAI dense vektörler + BM25 sparse vektörler, Reciprocal Rank
+                                        Fusion ile birleştirme
+                                    </li>
+                                    <li data-i18n="p.cf.2">
+                                        LangGraph supervisor ile RAG ajanı ve LLM-as-judge değerlendirme ajanının
+                                        orkestrasyonu
+                                    </li>
+                                    <li data-i18n="p.cf.3">Asenkron FastAPI, REST + SSE streaming uç noktaları</li>
+                                </ul>
+                                <div class="project-foot">
+                                    <div class="tags">
+                                        <span class="tag">FastAPI</span><span class="tag">LangGraph</span
+                                        ><span class="tag">Qdrant</span><span class="tag">FastEmbed</span
+                                        ><span class="tag">OpenAI</span><span class="tag">uv</span>
+                                    </div>
+                                    <div class="project-links">
+                                        <a
+                                            class="btn btn-sm"
+                                            href="https://github.com/tahaasann/ContextForge"
+                                            target="_blank"
+                                            rel="noopener"
+                                            ><svg><use href="#i-gh" /></svg> <span data-i18n="p.code">Kaynak kod</span></a
+                                        >
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="arch" aria-label="ContextForge mimarisi">
+                                <div class="arch-node">FastAPI + Uvicorn<small>async REST + SSE</small></div>
+                                <div class="arch-wire"></div>
+                                <div class="arch-node hl">LangGraph Supervisor<small>StateGraph orchestration</small></div>
+                                <div class="arch-wire"></div>
+                                <div class="arch-row">
+                                    <div class="arch-node">RAG Agent<small>retrieve · generate</small></div>
+                                    <div class="arch-node">Eval Agent<small>LLM judge · score</small></div>
+                                </div>
+                                <div class="arch-wire"></div>
+                                <div class="arch-node db">Qdrant<small>dense + sparse · RRF</small></div>
+                            </div>
+                        </article>
+
+                        <!-- AI Research Agent -->
+                        <article class="card project reveal">
+                            <div class="project-top">
+                                <div class="project-icon teal"><svg><use href="#i-search" /></svg></div>
+                                <span class="badge live" data-i18n="p.live">Canlı</span>
+                            </div>
+                            <h3>AI Research Agent</h3>
+                            <p class="kicker">Autonomous agent · Full-stack</p>
+                            <p class="desc" data-i18n="p.ra.desc">
+                                Ne zaman web'de arama yapacağına kendisi karar veren, durum ve hafıza tutan otonom
+                                araştırma ajanı.
+                            </p>
+                            <ul class="points">
+                                <li data-i18n="p.ra.1">
+                                    Lineer zincir yerine LangGraph: döngüsel, durumlu iş akışı ve checkpointer ile hafıza
+                                </li>
+                                <li data-i18n="p.ra.2">
+                                    LLM gecikmesine karşı asenkron FastAPI; Pydantic ile sıkı API sözleşmeleri
+                                </li>
+                                <li data-i18n="p.ra.3">Vite + React + TypeScript SPA, Tailwind CSS v4</li>
+                            </ul>
+                            <div class="project-foot">
+                                <div class="tags">
+                                    <span class="tag">LangGraph</span><span class="tag">LiteLLM</span
+                                    ><span class="tag">FastAPI</span><span class="tag">React</span
+                                    ><span class="tag">TypeScript</span>
+                                </div>
+                                <div class="project-links">
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://ai-research-agent-alpha-orpin.vercel.app/"
+                                        target="_blank"
+                                        rel="noopener"
+                                        ><span data-i18n="p.demo">Canlı demo</span> <svg><use href="#i-arrow" /></svg
+                                    ></a>
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://github.com/tahaasann/ai-research-agent"
+                                        target="_blank"
+                                        rel="noopener"
+                                        aria-label="GitHub"
+                                        ><svg><use href="#i-gh" /></svg
+                                    ></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- DreamAI -->
+                        <article class="card project reveal">
+                            <div class="project-top">
+                                <div class="project-icon violet"><svg><use href="#i-chat" /></svg></div>
+                                <span class="badge" data-i18n="p.wip">Geliştiriliyor</span>
+                            </div>
+                            <h3>DreamAI</h3>
+                            <p class="kicker">Multi-provider AI chat · Monorepo</p>
+                            <p class="desc" data-i18n="p.da.desc">
+                                Birden çok AI sağlayıcısına tek arayüzden erişim sunan chat platformu. Tracer-bullet
+                                yaklaşımıyla uçtan uca çalışan ilk dilim tamamlandı.
+                            </p>
+                            <ul class="points">
+                                <li data-i18n="p.da.1">
+                                    Next.js pazarlama sitesi, Vite + React chat uygulaması, Fastify API
+                                </li>
+                                <li data-i18n="p.da.2">
+                                    Supabase Auth, Postgres kalıcılığı ve RLS ile kullanıcı izolasyonu
+                                </li>
+                                <li data-i18n="p.da.3">SSE streaming, sağlayıcı anahtarı yoksa otomatik fallback</li>
+                            </ul>
+                            <div class="project-foot">
+                                <div class="tags">
+                                    <span class="tag">Next.js</span><span class="tag">Fastify</span
+                                    ><span class="tag">Supabase</span><span class="tag">PostgreSQL</span
+                                    ><span class="tag">SSE</span>
+                                </div>
+                                <div class="project-links">
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://github.com/tahaasann/chatproject"
+                                        target="_blank"
+                                        rel="noopener"
+                                        ><svg><use href="#i-gh" /></svg> <span data-i18n="p.code">Kaynak kod</span></a
+                                    >
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Mağaza Asistanı -->
+                        <article class="card project third reveal">
+                            <div class="project-top">
+                                <div class="project-icon amber"><svg><use href="#i-store" /></svg></div>
+                            </div>
+                            <h3 data-i18n="p.ma.title">Mağaza Asistanı</h3>
+                            <p class="kicker">Multi-agent · Evals</p>
+                            <p class="desc" data-i18n="p.ma.desc">
+                                Perakende mağaza ekipleri için çok ajanlı asistan. Yalnızca sentetik veriyle çalışır;
+                                değerlendirme (eval) setleri ve testlerle büyütülüyor.
+                            </p>
+                            <div class="project-foot">
+                                <div class="tags">
+                                    <span class="tag">Python 3.13</span><span class="tag">Pydantic</span
+                                    ><span class="tag">pytest</span><span class="tag">ruff</span>
+                                </div>
+                                <div class="project-links">
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://github.com/tahaasann/magaza-asistani"
+                                        target="_blank"
+                                        rel="noopener"
+                                        ><svg><use href="#i-gh" /></svg> <span data-i18n="p.code">Kaynak kod</span></a
+                                    >
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- LinguaLink -->
+                        <article class="card project third reveal">
+                            <div class="project-top">
+                                <div class="project-icon teal"><svg><use href="#i-globe" /></svg></div>
+                            </div>
+                            <h3>LinguaLink</h3>
+                            <p class="kicker">AI · React Native</p>
+                            <p class="desc" data-i18n="p.ll.desc">
+                                Metni ve çevirisini renkli ifade çiftleriyle eşleştiren mobil dil öğrenme uygulaması;
+                                metinler AI ile üretilebiliyor. Web prototipi bu sitede çalışıyor.
+                            </p>
+                            <div class="project-foot">
+                                <div class="tags">
+                                    <span class="tag">TypeScript</span><span class="tag">React Native</span
+                                    ><span class="tag">Claude API</span>
+                                </div>
+                                <div class="project-links">
+                                    <a class="btn btn-sm" href="html/learn-english.html"
+                                        ><span data-i18n="p.try">Web'de dene</span> <svg><use href="#i-arrow" /></svg
+                                    ></a>
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://github.com/tahaasann/LangApp"
+                                        target="_blank"
+                                        rel="noopener"
+                                        aria-label="GitHub"
+                                        ><svg><use href="#i-gh" /></svg
+                                    ></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- DevMaster -->
+                        <article class="card project third reveal">
+                            <div class="project-top">
+                                <div class="project-icon violet"><svg><use href="#i-cap" /></svg></div>
+                            </div>
+                            <h3>DevMaster</h3>
+                            <p class="kicker">Open-source · TR/EN</p>
+                            <p class="desc" data-i18n="p.dm.desc">
+                                Sıfırdan Full Stack AI Engineer'lığa götüren, kendi sunucunda çalışan eğitim platformu:
+                                48 ders, 60 challenge, 10 portfolyo projesi.
+                            </p>
+                            <div class="project-foot">
+                                <div class="tags">
+                                    <span class="tag">React 19</span><span class="tag">FastAPI</span
+                                    ><span class="tag">Tailwind v4</span>
+                                </div>
+                                <div class="project-links">
+                                    <a
+                                        class="btn btn-sm"
+                                        href="https://github.com/tahaasann/fullstack-ai-platform"
+                                        target="_blank"
+                                        rel="noopener"
+                                        ><svg><use href="#i-gh" /></svg> <span data-i18n="p.code">Kaynak kod</span></a
+                                    >
+                                </div>
+                            </div>
+                        </article>
                     </div>
-                    <div class="feature-card">
-                        <i class="fas fa-clock"></i>
-                        <h3>Pomodoro Zamanlayıcı</h3>
-                        <p>
-                            Odaklanmanızı sağlayan, kusursuz çalışan zamanlayıcı
-                            ile verimli çalışın.
+
+                    <!-- Yan ürünler -->
+                    <div class="section-head reveal" style="margin-top: 72px; margin-bottom: 24px">
+                        <div>
+                            <div class="eyebrow" data-i18n="side.eyebrow">AI araçları ve uzantılar</div>
+                            <p class="lead" style="margin-top: 0" data-i18n="side.lead">
+                                Kendi iş akışımdaki gerçek sorunlar için yazdığım küçük, odaklı araçlar.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tools">
+                        <a class="card tool reveal" href="https://github.com/tahaasann/YoutubeExtension" target="_blank" rel="noopener">
+                            <h4>YouTube Swipe &amp; Gemini Summarizer <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.yt">
+                                Videoyu açmadan transkripti çekip Gemini ile özet, çıkarım ve zaman damgaları üretir;
+                                429/503'te alt modele kademeli fallback.
+                            </p>
+                            <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Gemini</span></div>
+                        </a>
+                        <a class="card tool reveal" href="https://github.com/tahaasann/AIStudioExtension" target="_blank" rel="noopener">
+                            <h4>AI Studio Chat Cleaner <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.as">
+                                Uzun sohbetlerde şişen bağlamı checkpoint'lerle yönetip gereksiz mesajları toplu silerek
+                                gecikmeyi ve bağlam kaymasını azaltır.
+                            </p>
+                            <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Context mgmt</span></div>
+                        </a>
+                        <a class="card tool reveal" href="https://github.com/tahaasann/Transcripter" target="_blank" rel="noopener">
+                            <h4>Transcripter <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.tr">
+                                Reels videolarını tamamen yerelde ve ücretsiz yazıya döker; faster-whisper ile otomatik
+                                dil tespiti.
+                            </p>
+                            <div class="tags"><span class="tag">faster-whisper</span><span class="tag">yt-dlp</span></div>
+                        </a>
+                        <a class="card tool reveal" href="https://github.com/tahaasann/DeepFocusExtension" target="_blank" rel="noopener">
+                            <h4>DeepFocus Pro <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.df">
+                                Ağ seviyesinde site engelleme (DNR), çift bağımsız sayaç ve Web Audio ile çevrimdışı
+                                bildirim sesi.
+                            </p>
+                            <div class="tags"><span class="tag">Chrome MV3</span><span class="tag">Service Worker</span></div>
+                        </a>
+                        <a class="card tool reveal" href="https://github.com/tahaasann/MarkdownReader" target="_blank" rel="noopener">
+                            <h4 data-i18n="t.md.title">Markdown Okuyucu <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.md">
+                                DEHB dostu tipografiyle uzun teknik metinleri okumayı kolaylaştıran, tamamen çevrimdışı
+                                masaüstü uygulaması.
+                            </p>
+                            <div class="tags"><span class="tag">Electron</span><span class="tag">Accessibility</span></div>
+                        </a>
+                        <a class="card tool tool-more reveal" href="https://github.com/tahaasann?tab=repositories" target="_blank" rel="noopener">
+                            <h4 data-i18n="t.more.title">60+ açık repo <span class="arrow">↗</span></h4>
+                            <p data-i18n="t.more">
+                                Veri bilimi notları, Django/FastAPI uygulamaları, öğrenme projeleri ve daha fazlası
+                                GitHub'da.
+                            </p>
+                            <div class="tags"><span class="tag">github.com/tahaasann</span></div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= YAKLAŞIM ================= -->
+            <section class="section" id="yaklasim">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <div>
+                            <div class="eyebrow" data-i18n="ap.eyebrow">02 · Nasıl çalışırım</div>
+                            <h2 class="h2" data-i18n="ap.title">Demo değil, sistem kurarım</h2>
+                        </div>
+                    </div>
+                    <div class="principles">
+                        <div class="card principle reveal">
+                            <span class="num">/01</span>
+                            <h4 data-i18n="ap.1.t">Ölçmeden güvenme</h4>
+                            <p data-i18n="ap.1.d">
+                                Bir LLM cevabı ancak doğrulanabildiği kadar değerlidir. Değerlendirme ve groundedness
+                                skorunu sistemin parçası yaparım.
+                            </p>
+                        </div>
+                        <div class="card principle reveal">
+                            <span class="num">/02</span>
+                            <h4 data-i18n="ap.2.t">Gecikmeye göre tasarla</h4>
+                            <p data-i18n="ap.2.d">
+                                LLM ve araç çağrıları yavaştır. Asenkron backend, streaming ve doğru fallback'lerle
+                                kullanıcıyı bekletmem.
+                            </p>
+                        </div>
+                        <div class="card principle reveal">
+                            <span class="num">/03</span>
+                            <h4 data-i18n="ap.3.t">Gerekçeli mimari</h4>
+                            <p data-i18n="ap.3.d">
+                                Her kütüphaneyi alternatiflerine karşı seçer, ödünleşimleri yazarım. Soyutlama yerini hak
+                                etmeli.
+                            </p>
+                        </div>
+                        <div class="card principle reveal">
+                            <span class="num">/04</span>
+                            <h4 data-i18n="ap.4.t">Uçtan uca sahiplik</h4>
+                            <p data-i18n="ap.4.d">
+                                Veritabanı ve RLS'ten API'ye, oradan kullanıcının dokunduğu arayüze kadar bütün dilimi
+                                üstlenirim.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= YETENEKLER ================= -->
+            <section class="section" id="yetenekler">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <div>
+                            <div class="eyebrow" data-i18n="sk.eyebrow">03 · Teknoloji</div>
+                            <h2 class="h2" data-i18n="sk.title">Günlük çalıştığım araçlar</h2>
+                        </div>
+                    </div>
+                    <div class="skills">
+                        <div class="card skill-group reveal">
+                            <h4><i></i><span data-i18n="sk.ai">AI &amp; LLM</span></h4>
+                            <div class="tags">
+                                <span class="tag">LangGraph</span><span class="tag">LangChain</span
+                                ><span class="tag">RAG</span><span class="tag">Hybrid search</span
+                                ><span class="tag">Qdrant</span><span class="tag">LLM-as-judge</span
+                                ><span class="tag">OpenAI</span><span class="tag">Claude API</span
+                                ><span class="tag">Gemini</span><span class="tag">LiteLLM</span
+                                ><span class="tag">faster-whisper</span><span class="tag">Prompt engineering</span>
+                            </div>
+                        </div>
+                        <div class="card skill-group reveal">
+                            <h4><i></i>Backend</h4>
+                            <div class="tags">
+                                <span class="tag">Python</span><span class="tag">FastAPI</span
+                                ><span class="tag">Pydantic</span><span class="tag">asyncio</span
+                                ><span class="tag">Node.js</span><span class="tag">Fastify</span
+                                ><span class="tag">PostgreSQL</span><span class="tag">Supabase</span
+                                ><span class="tag">SSE</span><span class="tag">Django</span>
+                            </div>
+                        </div>
+                        <div class="card skill-group reveal">
+                            <h4><i></i>Frontend &amp; Mobile</h4>
+                            <div class="tags">
+                                <span class="tag">TypeScript</span><span class="tag">React</span
+                                ><span class="tag">Next.js</span><span class="tag">Vite</span
+                                ><span class="tag">Tailwind CSS</span><span class="tag">React Native</span
+                                ><span class="tag">Electron</span><span class="tag">Chrome MV3</span>
+                            </div>
+                        </div>
+                        <div class="card skill-group reveal">
+                            <h4><i></i><span data-i18n="sk.data">Veri &amp; Araçlar</span></h4>
+                            <div class="tags">
+                                <span class="tag">pandas</span><span class="tag">SQL</span
+                                ><span class="tag">Tableau</span><span class="tag">A/B testing</span
+                                ><span class="tag">uv</span><span class="tag">pnpm</span
+                                ><span class="tag">pytest</span><span class="tag">ruff</span
+                                ><span class="tag">Git</span><span class="tag">Claude Code</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= YOLCULUK ================= -->
+            <section class="section" id="yolculuk">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <div>
+                            <div class="eyebrow" data-i18n="j.eyebrow">04 · Yolculuk</div>
+                            <h2 class="h2" data-i18n="j.title">Veriden AI mühendisliğine</h2>
+                        </div>
+                    </div>
+                    <div class="timeline">
+                        <div class="tl-item now reveal">
+                            <div class="tl-when" data-i18n="j.1.w">2026 · şimdi</div>
+                            <div>
+                                <h4>Full Stack AI Engineer</h4>
+                                <p data-i18n="j.1.d">
+                                    Üretim kalitesinde RAG (ContextForge), otonom ajanlar, çok sağlayıcılı chat platformu
+                                    (DreamAI) ve AI destekli mobil uygulama (LinguaLink) geliştiriyorum.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tl-item reveal">
+                            <div class="tl-when">2025</div>
+                            <div>
+                                <h4 data-i18n="j.2.t">Python ve backend derinleşmesi</h4>
+                                <p data-i18n="j.2.d">
+                                    Udemy “Python 2025: 100 Günlük Programlama Kampı” sertifikası; Django ve FastAPI ile
+                                    kimlik doğrulama, e-ticaret ve quiz uygulamaları.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tl-item reveal">
+                            <div class="tl-when">2024 – 2025</div>
+                            <div>
+                                <h4 data-i18n="j.3.t">Veri analitiği</h4>
+                                <p data-i18n="j.3.d">
+                                    Google Data Analytics programı; RFM, funnel ve A/B testi analizleri, Tableau ile
+                                    görselleştirme.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tl-item reveal">
+                            <div class="tl-when">2022 – 2024</div>
+                            <div>
+                                <h4 data-i18n="j.4.t">Full-stack web temelleri</h4>
+                                <p data-i18n="j.4.d">
+                                    Node.js, React ve Next.js; Prisma + MongoDB ile Airbnb, React + Tailwind ile Twitter
+                                    klonları ve Three.js deneyleri.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="tl-item reveal">
+                            <div class="tl-when" data-i18n="j.5.w">Eğitim</div>
+                            <div>
+                                <h4 data-i18n="j.5.t">Karadeniz Teknik Üniversitesi</h4>
+                                <p data-i18n="j.5.d">Bilgisayar Mühendisliği, lisans.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mini-list">
+                        <a class="mini reveal" href="https://github.com/tahaasann/Funnel_Analysis" target="_blank" rel="noopener"
+                            ><b>Funnel Analysis</b><span>SQL · Python</span></a
+                        >
+                        <a class="mini reveal" href="https://github.com/tahaasann/AB-Test" target="_blank" rel="noopener"
+                            ><b>A/B Test</b><span data-i18n="mini.ab">İstatistiksel test</span></a
+                        >
+                        <a
+                            class="mini reveal"
+                            href="https://public.tableau.com/app/profile/tahaasann/viz/Book2_17291882283200/Dashboard1"
+                            target="_blank"
+                            rel="noopener"
+                            ><b>London Bike Rides</b><span>Tableau dashboard</span></a
+                        >
+                        <a class="mini reveal" href="https://github.com/tahaasann/airbnb-clone" target="_blank" rel="noopener"
+                            ><b>Airbnb Clone</b><span>Next.js · Prisma</span></a
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= ARAÇLAR (bu site) ================= -->
+            <section class="section" id="araclar">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <div>
+                            <div class="eyebrow" data-i18n="st.eyebrow">05 · Bu sitede</div>
+                            <h2 class="h2" data-i18n="st.title">Tarayıcıda çalışan araçlar</h2>
+                            <p class="lead" data-i18n="st.lead">
+                                Kurulum gerektirmeyen, verisi yalnızca senin tarayıcında kalan küçük uygulamalar.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tools">
+                        <a class="card tool reveal" href="html/learn-english.html">
+                            <h4>LinguaLink Lite <span class="arrow">↗</span></h4>
+                            <p data-i18n="st.ll">
+                                İngilizce metni çevirisiyle ifade ifade eşleştir, dersleri kaydet, test çöz ve sesli tekrar
+                                yap.
+                            </p>
+                            <div class="tags"><span class="tag">localStorage</span><span class="tag">Web Speech</span></div>
+                        </a>
+                        <a class="card tool reveal" href="html/pomodoro.html">
+                            <h4>Pomodoro <span class="arrow">↗</span></h4>
+                            <p data-i18n="st.pm">
+                                Özelleştirilebilir süreler, otomatik geçişler ve alarm sesleriyle odak zamanlayıcısı.
+                            </p>
+                            <div class="tags"><span class="tag">Focus</span></div>
+                        </a>
+                        <a class="card tool reveal" href="PWGenerator/index.html">
+                            <h4 data-i18n="st.pw.t">Şifre Üretici <span class="arrow">↗</span></h4>
+                            <p data-i18n="st.pw">
+                                Kriptografik rastgelelikle güçlü şifreler üret, tek dokunuşla kopyala.
+                            </p>
+                            <div class="tags"><span class="tag">Web Crypto</span></div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= İLETİŞİM ================= -->
+            <section class="section" id="iletisim">
+                <div class="container">
+                    <div class="contact reveal">
+                        <div class="eyebrow" style="justify-content: center" data-i18n="c.eyebrow">06 · İletişim</div>
+                        <h2 data-i18n="c.title">Bir AI ürünü mü kuruyorsunuz? <span class="grad-text">Konuşalım.</span></h2>
+                        <p data-i18n="c.lead">
+                            AI Engineer rollerine açığım. İstanbul'da hibrit ya da uzaktan çalışabilirim; en hızlı
+                            LinkedIn üzerinden ulaşırsınız.
                         </p>
+                        <div class="hero-cta">
+                            <a
+                                class="btn btn-primary"
+                                href="https://www.linkedin.com/in/tahaasann/"
+                                target="_blank"
+                                rel="noopener"
+                                ><svg><use href="#i-in" /></svg> <span data-i18n="c.li">LinkedIn'den yaz</span></a
+                            >
+                            <a class="btn" href="https://github.com/tahaasann" target="_blank" rel="noopener"
+                                ><svg><use href="#i-gh" /></svg> GitHub</a
+                            >
+                            <a class="btn icon-link" href="https://x.com/tahaasann" target="_blank" rel="noopener" aria-label="X"
+                                ><svg><use href="#i-x" /></svg
+                            ></a>
+                        </div>
                     </div>
                 </div>
             </section>
         </main>
+
+        <footer class="footer">
+            <div class="container">
+                <span>© <span id="year">2026</span> Taha S. Asan</span>
+                <div class="footer-links">
+                    <a href="https://github.com/tahaasann" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://www.linkedin.com/in/tahaasann/" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://x.com/tahaasann" target="_blank" rel="noopener">X</a>
+                    <a href="html/blockchain.html" data-i18n="f.notes">Web3 notları</a>
+                </div>
+            </div>
+        </footer>
+
+        <script src="assets/js/site.js"></script>
+        <script src="assets/js/home.js"></script>
     </body>
 </html>

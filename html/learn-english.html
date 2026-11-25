@@ -3,136 +3,122 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>LinguaLink Lite</title>
+        <title>Öğren — LinguaLink Lite</title>
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
         <link rel="stylesheet" href="../css/english-style.css" />
     </head>
     <body>
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="learn-english.html" class="nav-logo"
-                    >LinguaLink Lite</a
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div></div>
+
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="learn-english.html" class="brand"
+                    ><span class="brand-mark">LL</span><span>LinguaLink <small>Lite</small></span></a
                 >
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="learn-english.html" class="nav-link active"
-                            >Öğren</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="sessions.html" class="nav-link"
-                            >Kaydedilen Dersler</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="test.html" class="nav-link">Test</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="pomodoro.html" class="nav-link">Pomodoro</a>
-                    </li>
-
-                    <!-- learn-english.html, sessions.html, test.html dosyalarındaki navbar'ı güncelleyin -->
-
-                    <li class="nav-item">
-                        <a href="review.html" class="nav-link"
-                            >Tekrar Listesi</a
-                        >
-                    </li>
-                    <!-- YENİ LİNK -->
+                <ul class="nav-links">
+                    <li><a href="learn-english.html" class="active">Öğren</a></li>
+                    <li><a href="sessions.html">Dersler</a></li>
+                    <li><a href="test.html">Test</a></li>
+                    <li><a href="review.html">Genel Tekrar</a></li>
+                    <li><a href="pomodoro.html">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
                 </ul>
-            </div>
-        </nav>
-        <div class="container">
-            <h1>LinguaLink Lite</h1>
-            <div style="text-align: center; margin-top: 30px">
-                <a href="sessions.html" style="text-decoration: none"
-                    >Tüm Derslerine Eriş</a
-                >
-            </div>
-            <p>
-                İngilizce metninizi ve Türkçe çevirisini aşağıdaki kutulara
-                yapıştırın. Ardından "Metinleri Hazırla" butonuna tıklayarak
-                eşleştirmeye başlayın.
-            </p>
-
-            <div class="input-section">
-                <div class="input-group">
-                    <label for="englishInput">İngilizce Metin:</label>
-                    <textarea
-                        id="englishInput"
-                        rows="10"
-                        placeholder="İngilizce paragrafınızı buraya yapıştırın..."
-                    ></textarea>
-                </div>
-                <div class="input-group">
-                    <label for="turkishInput">Türkçe Çeviri:</label>
-                    <textarea
-                        id="turkishInput"
-                        rows="10"
-                        placeholder="Türkçe çeviriyi buraya yapıştırın..."
-                    ></textarea>
-                </div>
-            </div>
-
-            <button id="processTextsBtn">Metinleri Hazırla</button>
-            <p id="statusMessage" class="status-message"></p>
-
-            <div class="display-section">
-                <div class="english-side">
-                    <div class="text-display" id="englishDisplay"></div>
-                    <button
-                        id="clearEnglishSelectionBtn"
-                        class="clear-selection-btn"
-                        disabled
-                    >
-                        İngilizce Seçimi Temizle
-                    </button>
-                </div>
-                <div class="turkish-side">
-                    <div class="text-display" id="turkishDisplay"></div>
-                    <button
-                        id="clearTurkishSelectionBtn"
-                        class="clear-selection-btn"
-                        disabled
-                    >
-                        Türkçe Seçimi Temizle
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
                     </button>
                 </div>
             </div>
+        </header>
 
-            <div class="action-buttons">
-                <button id="pairButton" disabled>
-                    Seçili İfadeleri Eşleştir
-                </button>
-                <button id="saveSessionBtn" disabled>Dersi Kaydet</button>
-
-                <button id="exportSessionsBtn" disabled>
-                    Tüm Dersleri Dışa Aktar
-                </button>
-
-                <!-- YENİ EKLENECEK BUTONLAR BAŞLANGICI -->
-                <div class="file-upload-container">
-                    <button id="triggerImportBtn">
-                        Dersleri İçe Aktar (Yükle)
-                    </button>
-                    <input type="file" id="importSessionsFile" accept=".json" />
+        <main class="app">
+            <div class="container">
+                <div class="app-head">
+                    <div class="eyebrow">Yeni ders</div>
+                    <h1>Metni çevirisiyle eşleştir</h1>
+                    <p>
+                        İngilizce metni ve Türkçe çevirisini yapıştırıp “Metinleri Hazırla”ya bas. Sonra iki taraftan
+                        karşılık gelen ifadeleri seçip eşleştir; her çift kendi rengini alır.
+                    </p>
                 </div>
-                <!-- YENİ EKLENECEK BUTONLAR BİTİŞİ -->
 
-                <button id="resetButton" disabled>Uygulamayı Sıfırla</button>
-                <a
-                    href="sessions.html"
-                    class="button-link"
-                    id="viewSessionsBtn"
-                    disabled
-                    >Kaydedilen Dersleri Görüntüle</a
-                >
-                <button id="startTestBtn" disabled>
-                    Öğrenme Testini Başlat
-                </button>
-                <!-- YENİ BUTON -->
+                <section class="panel">
+                    <div class="input-section">
+                        <div class="input-group">
+                            <label for="englishInput">İngilizce metin</label>
+                            <textarea
+                                id="englishInput"
+                                rows="8"
+                                placeholder="İngilizce paragrafını buraya yapıştır…"
+                            ></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label for="turkishInput">Türkçe çeviri</label>
+                            <textarea id="turkishInput" rows="8" placeholder="Türkçe çeviriyi buraya yapıştır…"></textarea>
+                        </div>
+                    </div>
+                    <div class="process-row">
+                        <button id="processTextsBtn" class="primary">Metinleri Hazırla</button>
+                    </div>
+                    <p id="statusMessage" class="status-message"></p>
+                </section>
+
+                <section class="panel">
+                    <div class="display-section">
+                        <div class="english-side">
+                            <div class="side-label">
+                                <span>English</span>
+                                <button id="clearEnglishSelectionBtn" class="clear-selection-btn" disabled>
+                                    Seçimi temizle
+                                </button>
+                            </div>
+                            <div class="text-display" id="englishDisplay"></div>
+                        </div>
+                        <div class="turkish-side">
+                            <div class="side-label">
+                                <span>Türkçe</span>
+                                <button id="clearTurkishSelectionBtn" class="clear-selection-btn" disabled>
+                                    Seçimi temizle
+                                </button>
+                            </div>
+                            <div class="text-display" id="turkishDisplay"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="action-buttons">
+                        <button id="pairButton" class="accent" disabled>Seçili ifadeleri eşleştir</button>
+                        <button id="saveSessionBtn" class="primary" disabled>Dersi kaydet</button>
+                        <button id="startTestBtn" disabled>Öğrenme testini başlat</button>
+                        <a href="sessions.html" class="button-link" id="viewSessionsBtn" disabled>Kaydedilen dersler</a>
+                        <button id="exportSessionsBtn" disabled>Tüm dersleri dışa aktar</button>
+                        <div class="file-upload-container">
+                            <button id="triggerImportBtn">Dersleri içe aktar</button>
+                            <input type="file" id="importSessionsFile" accept=".json" />
+                        </div>
+                        <button id="resetButton" class="danger" disabled>Uygulamayı sıfırla</button>
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
 
+        <footer class="footer">
+            <div class="container">
+                <span>LinguaLink Lite · Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
+        </footer>
+
+        <script src="../assets/js/site.js"></script>
         <script src="../js/english-script.js"></script>
     </body>
 </html>

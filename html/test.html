@@ -3,90 +3,92 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Öğrenme Testi - LinguaLink Lite</title>
+        <title>Öğrenme Testi — LinguaLink Lite</title>
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
         <link rel="stylesheet" href="../css/english-style.css" />
-        <!-- Ana stil dosyası -->
-        <link rel="stylesheet" href="../css/test-style.css" />
-        <!-- Teste özel stiller (oluşturulacak) -->
     </head>
     <body>
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="learn-english.html" class="nav-logo"
-                    >LinguaLink Lite</a
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div></div>
+
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="learn-english.html" class="brand"
+                    ><span class="brand-mark">LL</span><span>LinguaLink <small>Lite</small></span></a
                 >
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="learn-english.html" class="nav-link">Öğren</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="sessions.html" class="nav-link"
-                            >Kaydedilen Dersler</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="pomodoro.html" class="nav-link active">Test</a>
-                    </li>
-                    <!-- learn-english.html, sessions.html, test.html dosyalarındaki navbar'ı güncelleyin -->
-
-                    <li class="nav-item">
-                        <a href="review.html" class="nav-link"
-                            >Tekrar Listesi</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="../pomodoro/" class="nav-link">Pomodoro</a>
-                    </li>
-                    <!-- YENİ LİNK -->
+                <ul class="nav-links">
+                    <li><a href="learn-english.html">Öğren</a></li>
+                    <li><a href="sessions.html">Dersler</a></li>
+                    <li><a href="test.html" class="active">Test</a></li>
+                    <li><a href="review.html">Genel Tekrar</a></li>
+                    <li><a href="pomodoro.html">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
                 </ul>
-            </div>
-        </nav>
-
-        <div class="container test-page-container">
-            <!-- test-page-container sınıfı eklendi -->
-            <div class="test-section-container" id="testSectionContainer">
-                <h2>Öğrenme Testi</h2>
-                <p id="testLoadingMessage">
-                    Test verileri yükleniyor, lütfen bekleyin...
-                </p>
-                <div id="testArea" style="display: none">
-                    <!-- Başlangıçta gizli -->
-                    <div id="questionContainer">
-                        <p id="questionText"></p>
-                    </div>
-                    <div id="optionsContainer">
-                        <!-- Şıklar buraya JavaScript ile eklenecek -->
-                    </div>
-                    <p id="feedbackText" class="status-message"></p>
-                </div>
-                <div class="test-controls" style="display: none">
-                    <button id="nextQuestionBtn" style="display: none">
-                        Sonraki Soru
-                    </button>
-                    <button id="endTestBtn">
-                        Testi Bitir ve Sonuçları Gör
-                    </button>
-                    <!-- METİN DEĞİŞTİ -->
-                </div>
-                <div id="testResultsContainer" style="display: none">
-                    <h3>Test Sonuçları</h3>
-                    <p id="totalQuestions"></p>
-                    <p id="correctAnswers"></p>
-                    <p id="wrongAnswers"></p>
-                    <p id="accuracy"></p>
-                    <h4>Üzerinde Durulması Gerekenler:</h4>
-                    <ul id="areasToImproveList"></ul>
-                    <button
-                        id="backToLearnPageBtn"
-                        class="action-button"
-                        style="margin-top: 20px"
-                    >
-                        Öğrenmeye Geri Dön
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
                     </button>
                 </div>
             </div>
-        </div>
+        </header>
 
+        <main class="app">
+            <div class="container" style="max-width: 860px">
+                <div class="app-head">
+                    <div class="eyebrow">Pratik</div>
+                    <h1>Öğrenme testi</h1>
+                    <p>Kaydettiğin eşleşmelerden üretilen sorularla kendini sına.</p>
+                </div>
+
+                <section class="panel" id="testSectionContainer">
+                    <p id="testLoadingMessage">Test verileri yükleniyor…</p>
+
+                    <div id="testArea" style="display: none">
+                        <div id="questionContainer">
+                            <p id="questionText"></p>
+                        </div>
+                        <div id="optionsContainer"></div>
+                        <p id="feedbackText" class="status-message"></p>
+                    </div>
+
+                    <div class="test-controls" style="display: none">
+                        <button id="nextQuestionBtn" class="primary" style="display: none">Sonraki soru</button>
+                        <button id="endTestBtn">Testi bitir ve sonuçları gör</button>
+                    </div>
+
+                    <div id="testResultsContainer" style="display: none">
+                        <h3>Test sonuçları</h3>
+                        <div class="results-grid">
+                            <p id="totalQuestions"></p>
+                            <p id="correctAnswers"></p>
+                            <p id="wrongAnswers"></p>
+                            <p id="accuracy"></p>
+                        </div>
+                        <h4>Üzerinde durulması gerekenler</h4>
+                        <ul id="areasToImproveList"></ul>
+                        <button id="backToLearnPageBtn" class="action-button primary" style="margin-top: 20px">
+                            Öğrenmeye geri dön
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <span>LinguaLink Lite · Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
+        </footer>
+
+        <script src="../assets/js/site.js"></script>
         <script src="../js/test-script.js"></script>
     </body>
 </html>

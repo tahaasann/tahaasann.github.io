@@ -1,0 +1,762 @@
+/* =========================================================
+   Portfolyo ana sayfası
+   ========================================================= */
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: calc(var(--nav-h) + 84px) 0 0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 56px;
+    align-items: center;
+}
+
+.hero-name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0 22px;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    object-fit: cover;
+}
+
+.hero-name strong {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.hero-name span {
+    display: block;
+    font: 13px var(--mono);
+    color: var(--muted);
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.6vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    font-weight: 600;
+    margin: 0;
+}
+
+.hero-sub {
+    color: var(--text-2);
+    font-size: clamp(16.5px, 1.6vw, 19px);
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 24px 0 34px;
+}
+
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ---------- Terminal / ajan izi ---------- */
+.trace {
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid var(--border-strong);
+    background: linear-gradient(180deg, rgba(20, 23, 32, 0.92), rgba(12, 14, 19, 0.92));
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+    overflow: hidden;
+}
+
+.trace::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(141, 162, 255, 0.55), transparent 35%, transparent 65%, rgba(94, 234, 212, 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.trace-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.trace-bar i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.trace-bar span {
+    margin-left: 10px;
+    font: 12.5px var(--mono);
+    color: var(--muted);
+}
+
+.trace-body {
+    padding: 20px 20px 22px;
+    font: 13.5px/1.9 var(--mono);
+    min-height: 296px;
+}
+
+.trace-line {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.trace-line.show {
+    opacity: 1;
+    transform: none;
+}
+
+.trace-line .k {
+    color: var(--muted);
+    min-width: 92px;
+}
+
+.trace-line .v {
+    color: var(--text-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.trace-line .p {
+    color: var(--accent-2);
+}
+
+.trace-line .a {
+    color: var(--accent);
+}
+
+.trace-line .ok {
+    color: var(--ok);
+}
+
+.trace-cmd .v {
+    color: var(--text);
+}
+
+.caret {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background: var(--accent);
+    vertical-align: -3px;
+    margin-left: 4px;
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.trace-foot {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 14px 20px 18px;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- Bilgi şeridi ---------- */
+.facts {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.fact {
+    padding: 22px 24px;
+    border-right: 1px solid var(--border);
+}
+
+.fact:last-child {
+    border-right: 0;
+}
+
+.fact b {
+    display: block;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.fact span {
+    display: block;
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-top: 4px;
+}
+
+/* ---------- Projeler ---------- */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 16px;
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    grid-column: span 3;
+    min-height: 100%;
+}
+
+.project.flagship {
+    grid-column: span 6;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 36px;
+}
+
+.project.third {
+    grid-column: span 2;
+}
+
+.project-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.project-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: rgba(141, 162, 255, 0.1);
+    border: 1px solid rgba(141, 162, 255, 0.22);
+    color: var(--accent);
+}
+
+.project-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.project-icon.teal {
+    background: rgba(94, 234, 212, 0.08);
+    border-color: rgba(94, 234, 212, 0.22);
+    color: var(--accent-2);
+}
+
+.project-icon.violet {
+    background: rgba(192, 132, 252, 0.08);
+    border-color: rgba(192, 132, 252, 0.22);
+    color: var(--accent-3);
+}
+
+.project-icon.amber {
+    background: rgba(251, 191, 36, 0.08);
+    border-color: rgba(251, 191, 36, 0.22);
+    color: var(--warn);
+}
+
+.badge {
+    font: 500 11.5px var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-2);
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(94, 234, 212, 0.08);
+    border: 1px solid rgba(94, 234, 212, 0.2);
+}
+
+.badge.live::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ok);
+    margin-right: 6px;
+    vertical-align: 1px;
+}
+
+.project h3 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
+}
+
+.project.flagship h3 {
+    font-size: 30px;
+}
+
+.project .kicker {
+    font: 12.5px var(--mono);
+    color: var(--muted);
+    margin: 0 0 14px;
+}
+
+.project p.desc {
+    color: var(--text-2);
+    margin: 0 0 18px;
+}
+
+.points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: grid;
+    gap: 9px;
+}
+
+.points li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--text-2);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.points li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 9px;
+    height: 5px;
+    border-left: 1.5px solid var(--accent-2);
+    border-bottom: 1.5px solid var(--accent-2);
+    transform: rotate(-45deg);
+}
+
+.project-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.project-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.repo-meta {
+    font: 12px var(--mono);
+    color: var(--muted);
+    margin-left: auto;
+}
+
+/* ---------- Mimari diyagramı ---------- */
+.arch {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+
+.arch-node {
+    width: 100%;
+    max-width: 330px;
+    text-align: center;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-solid);
+    font: 13px var(--mono);
+    color: var(--text);
+}
+
+.arch-node small {
+    display: block;
+    color: var(--muted);
+    font-size: 11.5px;
+    margin-top: 2px;
+}
+
+.arch-node.hl {
+    border-color: rgba(141, 162, 255, 0.45);
+    box-shadow: 0 0 30px -8px rgba(141, 162, 255, 0.45);
+}
+
+.arch-node.db {
+    border-color: rgba(94, 234, 212, 0.4);
+    box-shadow: 0 0 30px -10px rgba(94, 234, 212, 0.4);
+}
+
+.arch-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 330px;
+}
+
+.arch-wire {
+    width: 1px;
+    height: 22px;
+    background: linear-gradient(var(--border-strong), rgba(141, 162, 255, 0.6));
+    position: relative;
+    overflow: hidden;
+}
+
+.arch-wire::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 8px;
+    background: var(--accent-2);
+    animation: flow 1.8s linear infinite;
+}
+
+@keyframes flow {
+    from {
+        top: -8px;
+    }
+    to {
+        top: 22px;
+    }
+}
+
+/* ---------- Araçlar listesi ---------- */
+.tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.tool {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+}
+
+.tool h4 {
+    margin: 4px 0 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.tool p {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 14.5px;
+}
+
+.tool .tags {
+    margin-top: auto;
+    padding-top: 6px;
+}
+
+a.tool:hover h4 .arrow {
+    transform: translate(2px, -2px);
+}
+
+.tool-more {
+    border-style: dashed;
+    background: transparent;
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+    color: var(--muted);
+}
+
+/* ---------- Yaklaşım ---------- */
+.principles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.principle .num {
+    font: 12.5px var(--mono);
+    color: var(--accent);
+}
+
+.principle h4 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 14px 0 8px;
+}
+
+.principle p {
+    color: var(--text-2);
+    font-size: 14.5px;
+    margin: 0;
+}
+
+/* ---------- Yetenekler ---------- */
+.skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.skill-group h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.skill-group h4 i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--accent);
+}
+
+.skill-group:nth-child(2) h4 i {
+    background: var(--accent-2);
+}
+
+.skill-group:nth-child(3) h4 i {
+    background: var(--accent-3);
+}
+
+.skill-group:nth-child(4) h4 i {
+    background: var(--warn);
+}
+
+.skill-group .tags {
+    gap: 8px;
+}
+
+.skill-group .tag {
+    height: 30px;
+    font-size: 12.5px;
+    padding: 0 12px;
+}
+
+/* ---------- Yolculuk ---------- */
+.timeline {
+    position: relative;
+    display: grid;
+    gap: 0;
+}
+
+.tl-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 32px;
+    padding: 26px 0;
+    border-top: 1px solid var(--border);
+}
+
+.tl-item:last-child {
+    border-bottom: 1px solid var(--border);
+}
+
+.tl-when {
+    font: 13px var(--mono);
+    color: var(--muted);
+    padding-top: 3px;
+}
+
+.tl-item h4 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.tl-item p {
+    margin: 0;
+    color: var(--text-2);
+    font-size: 15px;
+    max-width: 720px;
+}
+
+.tl-item.now .tl-when {
+    color: var(--accent-2);
+}
+
+/* ---------- Veri projeleri satırı ---------- */
+.mini-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.mini {
+    padding: 18px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.mini:hover {
+    border-color: var(--border-strong);
+    background: var(--surface-2);
+}
+
+.mini b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.mini span {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+/* ---------- İletişim ---------- */
+.contact {
+    position: relative;
+    text-align: center;
+    padding: 72px 32px;
+    border-radius: 28px;
+    border: 1px solid var(--border-strong);
+    background: radial-gradient(600px 240px at 50% 0%, rgba(141, 162, 255, 0.16), transparent 70%),
+        radial-gradient(500px 200px at 50% 100%, rgba(94, 234, 212, 0.08), transparent 70%), var(--surface);
+    overflow: hidden;
+}
+
+.contact h2 {
+    font-size: clamp(30px, 4.4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin: 0 auto;
+    max-width: 760px;
+}
+
+.contact p {
+    color: var(--text-2);
+    font-size: 17px;
+    max-width: 560px;
+    margin: 18px auto 32px;
+}
+
+.contact .hero-cta {
+    justify-content: center;
+}
+
+/* ---------- Duyarlılık ---------- */
+@media (max-width: 1020px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+    .project.flagship {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .project.third {
+        grid-column: span 3;
+    }
+    .principles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .tools {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mini-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .hero {
+        padding-top: calc(var(--nav-h) + 48px);
+    }
+    .facts {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 56px;
+    }
+    .fact:nth-child(2) {
+        border-right: 0;
+    }
+    .fact:nth-child(-n + 2) {
+        border-bottom: 1px solid var(--border);
+    }
+    .projects {
+        grid-template-columns: 1fr;
+    }
+    .project,
+    .project.third,
+    .project.flagship {
+        grid-column: auto;
+    }
+    .project.flagship {
+        padding: 24px;
+    }
+    .project.flagship h3 {
+        font-size: 25px;
+    }
+    .skills,
+    .tools,
+    .principles {
+        grid-template-columns: 1fr;
+    }
+    .tl-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .trace-body {
+        font-size: 12px;
+        min-height: 270px;
+        padding: 16px;
+    }
+    .trace-line .k {
+        min-width: 78px;
+    }
+    .contact {
+        padding: 52px 22px;
+    }
+}
+
+@media (max-width: 420px) {
+    .mini-list {
+        grid-template-columns: 1fr;
+    }
+    .hero-cta .btn:not(.icon-link) {
+        flex: 1;
+    }
+}

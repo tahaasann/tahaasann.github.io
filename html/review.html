@@ -3,57 +3,69 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Genel Tekrar - LinguaLink Lite</title>
+        <title>Genel Tekrar — LinguaLink Lite</title>
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
         <link rel="stylesheet" href="../css/english-style.css" />
-        <!-- Ana stil dosyası (navbar vb. için) -->
-        <link rel="stylesheet" href="../css/review-style.css" />
-        <!-- Bu sayfaya özel stiller -->
     </head>
     <body>
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="learn-english.html" class="nav-logo"
-                    >LinguaLink Lite</a
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div></div>
+
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="learn-english.html" class="brand"
+                    ><span class="brand-mark">LL</span><span>LinguaLink <small>Lite</small></span></a
                 >
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="learn-english.html" class="nav-link">Öğren</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="sessions.html" class="nav-link"
-                            >Kaydedilen Dersler</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="test.html" class="nav-link">Test</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="review.html" class="nav-link active"
-                            >Genel Tekrar</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="pomodoro.html" class="nav-link">Pomodoro</a>
-                    </li>
+                <ul class="nav-links">
+                    <li><a href="learn-english.html">Öğren</a></li>
+                    <li><a href="sessions.html">Dersler</a></li>
+                    <li><a href="test.html">Test</a></li>
+                    <li><a href="review.html" class="active">Genel Tekrar</a></li>
+                    <li><a href="pomodoro.html">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
                 </ul>
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
+                </div>
             </div>
-        </nav>
+        </header>
 
-        <div class="container review-page-container">
-            <h2>Genel Tekrar Listesi</h2>
-            <p>
-                Tüm derslerde eşleştirdiğiniz ifadeler aşağıda listelenmiştir.
-                İngilizce ifadeye tıklayarak sesli okunuşunu dinleyebilirsiniz.
-            </p>
+        <main class="app">
+            <div class="container" style="max-width: 960px">
+                <div class="app-head">
+                    <div class="eyebrow">Tekrar</div>
+                    <h1>Genel tekrar listesi</h1>
+                    <p>
+                        Tüm derslerde eşleştirdiğin ifadeler burada. İngilizce ifadeye dokunarak sesli okunuşunu
+                        dinleyebilirsin.
+                    </p>
+                </div>
 
-            <div id="reviewListContainer">
-                <p id="loadingMessage">
-                    Tekrar listesi hazırlanıyor, lütfen bekleyin...
-                </p>
-                <!-- Eşleşmiş ifadeler buraya JavaScript ile eklenecek -->
+                <section class="panel">
+                    <div id="reviewListContainer">
+                        <p id="loadingMessage">Tekrar listesi hazırlanıyor…</p>
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
 
+        <footer class="footer">
+            <div class="container">
+                <span>LinguaLink Lite · Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
+        </footer>
+
+        <script src="../assets/js/site.js"></script>
         <script src="../js/review-script.js"></script>
     </body>
 </html>

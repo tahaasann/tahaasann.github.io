@@ -1,140 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
     <head>
         <meta charset="UTF-8" />
-        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Taha's Portfolio - Blockchain</title>
+        <title>Web3 Notları — Taha S. Asan</title>
+        <meta name="theme-color" content="#07080b" />
         <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="../css/bootstrap.min.css" />
-        <link rel="stylesheet" href="../css/style.css" />
+        <link rel="stylesheet" href="../assets/css/site.css" />
+        <style>
+            .notes {
+                display: grid;
+                grid-template-columns: 1fr 1.4fr;
+                gap: 16px;
+            }
+            .notes h2 {
+                font-size: 18px;
+                font-weight: 600;
+                margin: 0 0 16px;
+            }
+            .chain-list {
+                display: grid;
+                gap: 8px;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .chain-list li {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding: 12px 14px;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                background: rgba(255, 255, 255, 0.025);
+            }
+            .chain-list li i {
+                width: 10px;
+                height: 10px;
+                border-radius: 3px;
+                background: var(--accent);
+            }
+            .link-list {
+                display: grid;
+                gap: 8px;
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .link-list a {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                padding: 13px 16px;
+                border-radius: 12px;
+                border: 1px solid var(--border);
+                background: rgba(255, 255, 255, 0.025);
+                transition: border-color 0.2s ease, background 0.2s ease;
+            }
+            .link-list a:hover {
+                border-color: var(--border-strong);
+                background: var(--surface-2);
+            }
+            .link-list small {
+                font: 12px var(--mono);
+                color: var(--muted);
+            }
+            .note-meta {
+                margin-top: 16px;
+                color: var(--muted);
+                font-size: 14px;
+            }
+            @media (max-width: 760px) {
+                .notes {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
     </head>
     <body>
-        <header class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+        <header class="nav solid" id="nav">
             <div class="container">
-                <a class="navbar-brand" href="../index.html">@tahaasann</a>
-                <button
-                    class="navbar-toggler"
-                    type="button"
-                    data-toggle="collapse"
-                    data-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation"
+                <a href="../index.html" class="brand"
+                    ><span class="brand-mark">TA</span><span>Taha S. Asan <small>/ notlar</small></span></a
                 >
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ml-auto">
-                        <li class="nav-item">
-                            <a class="nav-link" href="./blockchain.html"
-                                >Blockchain</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="../about/about.html"
-                                >About</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="../PWGenerator/index.html"
-                                >Password Generator</a
-                            >
-                        </li>
-                        <li class="nav-item">
-                            <a href="pomodoro.html" class="nav-link"
-                                >Pomodoro</a
-                            >
-                        </li>
-                    </ul>
+                <ul class="nav-links">
+                    <li><a href="../index.html#projeler">Projeler</a></li>
+                    <li><a href="../index.html#araclar">Araçlar</a></li>
+                    <li><a href="blockchain.html" class="active">Web3 notları</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
                 </div>
             </div>
         </header>
 
-        <main class="container mt-5">
-            <div class="jumbotron text-center">
-                <h1 class="display-4">Blockchain & Web3 Development</h1>
-                <p class="lead">
-                    Explore the world of blockchain and decentralized
-                    technologies.
-                </p>
-            </div>
-
-            <div class="card mb-4">
-                <div class="card-body">
-                    <h5 class="card-title">EVM Tabanlı Blockchainler</h5>
-                    <ul>
-                        <li>Ethereum</li>
-                        <li>Avalanche</li>
-                        <li>Binance Smart Chain</li>
-                        <li>Polygon</li>
-                    </ul>
+        <main>
+            <section class="page-hero">
+                <div class="container">
+                    <div class="eyebrow">Arşiv · Notlar</div>
+                    <h1>Blockchain &amp; Web3</h1>
+                    <p>Merkeziyetsiz teknolojileri öğrenirken derlediğim temel kaynaklar ve notlar.</p>
                 </div>
-            </div>
+            </section>
 
-            <div class="card mb-4">
-                <div class="card-body">
-                    <h5 class="card-title">Faydalı Linkler</h5>
-                    <ul>
-                        <li>
-                            <a
-                                href="https://scdevstr.super.site/"
-                                target="_blank"
-                                >SCDEVS Türkiye</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="https://github.com/FrancescoXX/free-Web3-resources"
-                                target="_blank"
-                                >GitHub Free Web3 Developers Resources</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="https://tobbykitty.com/2022/05/07/pow-vs-pos/"
-                                target="_blank"
-                                >Proof-of-Work(PoW) vs Proof-of-Stake(PoS)</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="https://docs.soliditylang.org/en/v0.8.13/index.html"
-                                target="_blank"
-                                >Solidity HomePage</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="https://web3js.readthedocs.io/en/v1.7.3/#"
-                                target="_blank"
-                                >Web3JS HomePage</a
-                            >
-                        </li>
-                        <li>
-                            <a
-                                href="https://ethereum.org/tr/developers/"
-                                target="_blank"
-                                >Ethereum For Developers</a
-                            >
-                        </li>
-                    </ul>
+            <div class="container">
+                <div class="notes">
+                    <section class="card">
+                        <h2>EVM tabanlı ağlar</h2>
+                        <ul class="chain-list">
+                            <li><i></i>Ethereum</li>
+                            <li><i style="background: #f87171"></i>Avalanche</li>
+                            <li><i style="background: #fbbf24"></i>BNB Smart Chain</li>
+                            <li><i style="background: #c084fc"></i>Polygon</li>
+                        </ul>
+                        <p class="note-meta">
+                            Hepsi Ethereum Sanal Makinesi'ni (EVM) çalıştırır; Solidity ile yazılan akıllı sözleşmeler
+                            küçük değişikliklerle bu ağlar arasında taşınabilir.
+                        </p>
+                    </section>
+
+                    <section class="card">
+                        <h2>Faydalı kaynaklar</h2>
+                        <ul class="link-list">
+                            <li>
+                                <a href="https://ethereum.org/tr/developers/" target="_blank" rel="noopener"
+                                    >Ethereum for Developers <small>ethereum.org ↗</small></a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://docs.soliditylang.org/" target="_blank" rel="noopener"
+                                    >Solidity dokümantasyonu <small>soliditylang.org ↗</small></a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://web3js.readthedocs.io/" target="_blank" rel="noopener"
+                                    >Web3.js dokümantasyonu <small>readthedocs ↗</small></a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://github.com/FrancescoXX/free-Web3-resources" target="_blank" rel="noopener"
+                                    >Free Web3 Resources <small>GitHub ↗</small></a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://tobbykitty.com/2022/05/07/pow-vs-pos/" target="_blank" rel="noopener"
+                                    >Proof-of-Work vs Proof-of-Stake <small>makale ↗</small></a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://scdevstr.super.site/" target="_blank" rel="noopener"
+                                    >SCDEVS Türkiye <small>topluluk ↗</small></a
+                                >
+                            </li>
+                        </ul>
+                    </section>
                 </div>
             </div>
         </main>
 
-        <footer class="bg-dark text-white text-center py-3">
-            <p>&copy; 2024 @tahaasann</p>
+        <footer class="footer">
+            <div class="container">
+                <span>© <span id="year">2026</span> Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
         </footer>
 
-        <script src="../js/script.js"></script>
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+        <script src="../assets/js/site.js"></script>
     </body>
 </html>

@@ -3,75 +3,69 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Kaydedilen Dersler - LinguaLink Lite</title>
+        <title>Kaydedilen Dersler — LinguaLink Lite</title>
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
         <link rel="stylesheet" href="../css/english-style.css" />
-        <!-- Ana stil dosyasını kullanabiliriz -->
-        <link rel="stylesheet" href="../css/sessions.css" />
-        <!-- Bu sayfaya özel stiller -->
     </head>
     <body>
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="learn-english.html" class="nav-logo"
-                    >LinguaLink Lite</a
-                >
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="learn-english.html" class="nav-link">Öğren</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="sessions.html" class="nav-link active"
-                            >Kaydedilen Dersler</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="test.html" class="nav-link">Test</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="pomodoro.html" class="nav-link">Pomodoro</a>
-                    </li>
-                    <!-- learn-english.html, sessions.html, test.html dosyalarındaki navbar'ı güncelleyin -->
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div></div>
 
-                    <li class="nav-item">
-                        <a href="review.html" class="nav-link"
-                            >Tekrar Listesi</a
-                        >
-                    </li>
-                    <!-- YENİ LİNK -->
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="learn-english.html" class="brand"
+                    ><span class="brand-mark">LL</span><span>LinguaLink <small>Lite</small></span></a
+                >
+                <ul class="nav-links">
+                    <li><a href="learn-english.html">Öğren</a></li>
+                    <li><a href="sessions.html" class="active">Dersler</a></li>
+                    <li><a href="test.html">Test</a></li>
+                    <li><a href="review.html">Genel Tekrar</a></li>
+                    <li><a href="pomodoro.html">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
                 </ul>
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
+                </div>
             </div>
-        </nav>
-        <div class="container">
-            <h1>Kaydedilen Dersler</h1>
-            <p>
-                Aşağıdan kaydedilmiş derslerinizi görüntüleyebilir, yükleyebilir
-                veya silebilirsiniz.
-            </p>
+        </header>
 
-            <p id="noSessionsMessage">
-                Henüz kaydedilmiş ders bulunmamaktadır.
-            </p>
-            <ul id="savedSessionsList">
-                <!-- Kaydedilen dersler buraya JavaScript ile eklenecek -->
-            </ul>
-            <div style="text-align: center; margin-top: 30px">
-                <button
-                    id="deleteAllSessionsBtn"
-                    class="button-danger"
-                    style="margin-bottom: 15px"
-                >
-                    Tüm Dersleri Sil
-                </button>
-                <br />
-                <a
-                    href="learn-english.html"
-                    class="button-link"
-                    style="text-decoration: none"
-                    >Geri Dön</a
-                >
+        <main class="app">
+            <div class="container">
+                <div class="app-head">
+                    <div class="eyebrow">Arşiv</div>
+                    <h1>Kaydedilen dersler</h1>
+                    <p>Derslerini yükle, adını düzenle ya da sil. Tüm veriler yalnızca bu tarayıcıda saklanır.</p>
+                </div>
+
+                <section class="panel">
+                    <p id="noSessionsMessage">Henüz kaydedilmiş ders yok.</p>
+                    <ul id="savedSessionsList"></ul>
+                    <div class="sessions-footer">
+                        <a href="learn-english.html" class="button-link">← Yeni ders</a>
+                        <button id="deleteAllSessionsBtn" class="button-danger">Tüm dersleri sil</button>
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
 
+        <footer class="footer">
+            <div class="container">
+                <span>LinguaLink Lite · Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
+        </footer>
+
+        <script src="../assets/js/site.js"></script>
         <script src="../js/sessions.js"></script>
     </body>
 </html>

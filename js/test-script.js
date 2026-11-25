@@ -155,7 +155,7 @@ function generateOptions(correctItem, questionType) {
 function initializeTest() {
     if (!gatherAllPairedItemsForTest()) {
         testLoadingMessage.textContent = "Test için yeterli eşleşmiş ifade bulunmuyor (en az " + NUM_OPTIONS + " farklı eşleşme ve " + NUM_OPTIONS + " farklı şık üretilebilmeli). Lütfen daha fazla ders ekleyin ve eşleştirme yapın.";
-        testLoadingMessage.style.color = "red";
+        testLoadingMessage.style.color = "#f87171";
         testArea.style.display = 'none';
         document.querySelector('.test-controls').style.display = 'none';
         return;
@@ -164,7 +164,7 @@ function initializeTest() {
 
     if (testQuestions.length === 0) {
         testLoadingMessage.textContent = "Test soruları oluşturulamadı. Veri setinizi kontrol edin.";
-        testLoadingMessage.style.color = "red";
+        testLoadingMessage.style.color = "#f87171";
         return;
     }
 
@@ -223,12 +223,12 @@ function checkAnswer(selectedOption, selectedButton) {
     if (isCorrect) {
         userTestStats.correct++;
         feedbackText.textContent = "Doğru!";
-        feedbackText.style.color = 'green';
+        feedbackText.style.color = '#4ade80';
         selectedButton.classList.add('correct');
     } else {
         userTestStats.wrong++;
         feedbackText.textContent = `Yanlış. Doğru cevap: ${currentTestQuestion.correctAnswer}`;
-        feedbackText.style.color = 'red';
+        feedbackText.style.color = '#f87171';
         selectedButton.classList.add('incorrect');
         Array.from(optionsContainer.children).forEach(btn => {
             if (btn.textContent === currentTestQuestion.correctAnswer) {
@@ -304,7 +304,7 @@ function showTestResults() {
     if (itemsToImprove.length === 0 && userTestStats.totalAnswered > 0 && userTestStats.wrong === 0) {
         const li = document.createElement('li');
         li.textContent = "Harika! Bu testteki tüm soruları doğru cevapladınız ve genel olarak da iyi durumdasınız.";
-        li.style.color = "green";
+        li.style.color = "#4ade80";
         areasToImproveList.appendChild(li);
     } else if (itemsToImprove.length > 0) {
         itemsToImprove.slice(0, 10).forEach(item => { // En fazla 10 tanesini göster

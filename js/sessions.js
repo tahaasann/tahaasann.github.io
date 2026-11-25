@@ -140,8 +140,8 @@ savedSessionsList.addEventListener('click', (event) => {
             }
         } else {
             // İsim boş bırakılamaz uyarısı
-            nameInput.style.borderColor = 'red';
-            setTimeout(() => nameInput.style.borderColor = '#ccc', 2000);
+            nameInput.style.borderColor = '#f87171';
+            setTimeout(() => nameInput.style.borderColor = '', 2000);
         }
     } else if (target.classList.contains('cancel-edit-btn')) {
         toggleEditModeView(false);

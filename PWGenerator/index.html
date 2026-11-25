@@ -1,73 +1,93 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Password Generator</title>
-    <link rel="stylesheet" href="../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../css/style.css">
-</head>
-<body>
-    <header class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">@tahaasann</a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ml-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="../html/blockchain.html">Blockchain</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="../about/about.html">About</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="./PWGenerator/index.html">Password Generator</a>
-                    </li>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Şifre Üretici — Taha S. Asan</title>
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="../index.html" class="brand"
+                    ><span class="brand-mark">TA</span><span>Taha S. Asan <small>/ araçlar</small></span></a
+                >
+                <ul class="nav-links">
+                    <li><a href="../index.html#projeler">Projeler</a></li>
+                    <li><a href="../index.html#araclar">Araçlar</a></li>
+                    <li><a href="index.html" class="active">Şifre Üretici</a></li>
                 </ul>
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
+                </div>
             </div>
-        </div>
-    </header>
+        </header>
 
-    <main class="container mt-5">
-        <div class="jumbotron text-center">
-            <h1 class="display-4">Random Password Generator</h1>
-            <p class="lead">Create secure random passwords with custom options.</p>
-        </div>
+        <main class="pw-main">
+            <div class="container">
+                <div class="pw-head">
+                    <div class="eyebrow">Araç</div>
+                    <h1>Şifre üretici</h1>
+                    <p>Şifreler tarayıcının kriptografik rastgele üreticisiyle cihazında oluşturulur; hiçbir yere gönderilmez.</p>
+                </div>
 
-        <div class="card">
-            <div class="card-body">
-                <form>
-                    <div class="form-group">
-                        <label for="length">Password Length:</label>
-                        <input type="number" class="form-control" id="length" name="length" min="4" max="20" value="8">
+                <section class="card pw-card">
+                    <div class="pw-output">
+                        <output id="password" aria-live="polite">—</output>
+                        <button type="button" class="pw-icon" id="copyBtn" aria-label="Kopyala" title="Kopyala">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="12" height="12" rx="2" />
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                            </svg>
+                        </button>
+                        <button type="button" class="pw-icon" id="regenBtn" aria-label="Yeniden üret" title="Yeniden üret">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 1 1-3-6.7" />
+                                <path d="M21 4v5h-5" />
+                            </svg>
+                        </button>
                     </div>
-                    <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="uppercase" name="uppercase">
-                        <label class="form-check-label" for="uppercase">Include Uppercase Letters</label>
+                    <div class="strength"><i id="strengthBar"></i></div>
+                    <div class="strength-label"><span id="strengthText">—</span><span id="copied"></span></div>
+
+                    <div class="pw-options">
+                        <div class="len-row">
+                            <label for="length">Uzunluk</label>
+                            <span id="lengthValue">16</span>
+                        </div>
+                        <input type="range" id="length" min="6" max="64" value="16" />
+
+                        <label class="check"><input type="checkbox" id="uppercase" checked /><span>Büyük harf (A–Z)</span></label>
+                        <label class="check"><input type="checkbox" id="numbers" checked /><span>Rakam (0–9)</span></label>
+                        <label class="check"><input type="checkbox" id="special" checked /><span>Özel karakter (!@#…)</span></label>
                     </div>
-                    <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="numbers" name="numbers">
-                        <label class="form-check-label" for="numbers">Include Numbers</label>
-                    </div>
-                    <div class="form-check">
-                        <input type="checkbox" class="form-check-input" id="special" name="special">
-                        <label class="form-check-label" for="special">Include Special Characters</label>
-                    </div>
-                    <button type="button" class="btn btn-primary mt-3" onclick="generatePassword()">Generate Password</button>
-                </form>
-                <p id="password" class="mt-3"></p>
+
+                    <button type="button" class="btn btn-primary pw-generate" onclick="generatePassword()">Şifre üret</button>
+                </section>
             </div>
-        </div>
-    </main>
+        </main>
 
-    <footer class="bg-dark text-white text-center py-3">
-        <p>&copy; 2024 @tahaasann</p>
-    </footer>
+        <footer class="footer">
+            <div class="container">
+                <span>© <span id="year">2026</span> Taha S. Asan</span>
+                <div class="footer-links"><a href="../index.html">Portfolyo</a></div>
+            </div>
+        </footer>
 
-    <script src="script.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
-</body>
+        <script src="../assets/js/site.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>

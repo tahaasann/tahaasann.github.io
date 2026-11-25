@@ -1,37 +1,139 @@
-body {
-  font-family: 'Roboto', sans-serif;
-  background: linear-gradient(336deg, rgba(104,61,234,1) 0%, rgba(207,45,150,1) 100%);
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+/* Şifre üretici (assets/css/site.css üzerine) */
+.pw-main {
+    padding: calc(var(--nav-h) + 64px) 0 0;
 }
 
-main {
-  flex: 1;
+.pw-main .container {
+    max-width: 620px;
 }
 
-.jumbotron {
-  background-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.pw-head h1 {
+    font-size: clamp(34px, 5vw, 48px);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-weight: 600;
+    margin: 0;
 }
 
-.card {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+.pw-head p {
+    color: var(--text-2);
+    margin: 12px 0 28px;
 }
 
-.navbar-brand {
-  font-size: 1.5rem;
-  font-weight: bold;
+.pw-output {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px 10px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border-strong);
+    background: rgba(0, 0, 0, 0.32);
 }
 
-footer {
-  background-color: #343a40;
-  color: white;
-  text-align: center;
-  padding: 1rem 0;
-  position: fixed;
-  width: 100%;
-  bottom: 0;
+#password {
+    flex: 1;
+    min-width: 0;
+    font: 500 19px var(--mono);
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+    padding: 8px 0;
+}
+
+.pw-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.pw-icon:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.pw-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.strength {
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-top: 14px;
+    overflow: hidden;
+}
+
+.strength i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.strength-label {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font: 12.5px var(--mono);
+    color: var(--muted);
+}
+
+#copied {
+    color: var(--ok);
+}
+
+.pw-options {
+    margin-top: 26px;
+    display: grid;
+    gap: 12px;
+}
+
+.len-row {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-2);
+    font-size: 15px;
+}
+
+.len-row span {
+    font: 500 15px var(--mono);
+    color: var(--text);
+}
+
+#length {
+    width: 100%;
+    accent-color: var(--accent);
+    margin-bottom: 8px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    color: var(--text-2);
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+}
+
+.pw-generate {
+    width: 100%;
+    margin-top: 22px;
 }

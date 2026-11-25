@@ -4,196 +4,155 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Pomodoro Zamanlayıcı</title>
-        <link rel="stylesheet" href="../css/english-style.css" />
-        <!-- Navbar stilleri için ana CSS -->
-        <link rel="stylesheet" href="../css/pomodoro-style.css" />
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" type="image/x-icon" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
             rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
         />
+        <link rel="stylesheet" href="../assets/css/site.css" />
+        <link rel="stylesheet" href="../css/pomodoro-style.css" />
     </head>
     <body>
-        <!-- BAŞLANGIÇ EKRANI (SES İZNİ İÇİN) -->
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+        <!-- Başlangıç ekranı (tarayıcı ses izni için) -->
         <div id="startOverlay" class="start-overlay">
-            <button id="unlockAudioBtn" class="main-btn">
-                Zamanlayıcıyı Başlat
-            </button>
+            <div class="start-card">
+                <div class="eyebrow">Odak modu</div>
+                <h1>Pomodoro</h1>
+                <p>Alarm seslerinin çalabilmesi için başlatman gerekiyor.</p>
+                <button id="unlockAudioBtn" class="main-btn">Zamanlayıcıyı başlat</button>
+            </div>
         </div>
 
-        <nav class="navbar">
-            <div class="nav-container">
-                <a href="learn-english.html" class="nav-logo"
-                    >LinguaLink Lite</a
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="learn-english.html" class="brand"
+                    ><span class="brand-mark">LL</span><span>LinguaLink <small>Lite</small></span></a
                 >
-                <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="learn-english.html" class="nav-link">Öğren</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="sessions.html" class="nav-link"
-                            >Kaydedilen Dersler</a
-                        >
-                    </li>
-                    <li class="nav-item">
-                        <a href="test.html" class="nav-link">Test</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="review.html" class="nav-link">Genel Tekrar</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="pomodoro.html" class="nav-link active"
-                            >Pomodoro</a
-                        >
-                    </li>
+                <ul class="nav-links">
+                    <li><a href="learn-english.html">Öğren</a></li>
+                    <li><a href="sessions.html">Dersler</a></li>
+                    <li><a href="test.html">Test</a></li>
+                    <li><a href="review.html">Genel Tekrar</a></li>
+                    <li><a href="pomodoro.html" class="active">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
                 </ul>
+                <div class="nav-right">
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
+                </div>
             </div>
-        </nav>
+        </header>
 
-        <div class="timer-container">
-            <div class="modes">
-                <button class="mode-btn active" data-mode="pomodoro">
-                    Pomodoro
-                </button>
-                <button class="mode-btn" data-mode="shortBreak">
-                    Kısa Mola
-                </button>
-                <button class="mode-btn" data-mode="longBreak">
-                    Uzun Mola
-                </button>
+        <main class="pomo">
+            <div class="timer-container">
+                <div class="modes">
+                    <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+                    <button class="mode-btn" data-mode="shortBreak">Kısa mola</button>
+                    <button class="mode-btn" data-mode="longBreak">Uzun mola</button>
+                </div>
+
+                <div class="time-display"><span id="minutes">25</span>:<span id="seconds">00</span></div>
+
+                <div class="controls">
+                    <button id="resetBtn" class="icon-btn" title="Sıfırla" aria-label="Sıfırla">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 3-6.7" />
+                            <path d="M3 4v5h5" />
+                        </svg>
+                    </button>
+                    <button id="startStopBtn" class="main-btn">BAŞLAT</button>
+                    <button id="settingsBtn" class="icon-btn" title="Ayarlar" aria-label="Ayarlar">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                            />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="pomodoro-counter">
+                    <span id="pomodoroCount">#1</span>
+                    <p id="pomodoroStatusText">Çalışma Zamanı</p>
+                </div>
             </div>
+        </main>
 
-            <div class="time-display">
-                <span id="minutes">25</span>:<span id="seconds">00</span>
-            </div>
-
-            <div class="controls">
-                <button id="startStopBtn" class="main-btn">BAŞLAT</button>
-                <button id="resetBtn" class="icon-btn" title="Sıfırla">
-                    <i class="fas fa-redo"></i>
-                </button>
-                <button id="settingsBtn" class="icon-btn" title="Ayarlar">
-                    <i class="fas fa-cog"></i>
-                </button>
-            </div>
-
-            <div class="pomodoro-counter">
-                <span id="pomodoroCount">#1</span>
-                <p id="pomodoroStatusText">Çalışma Zamanı</p>
-            </div>
-        </div>
-
-        <!-- Ayarlar Modalı -->
+        <!-- Ayarlar -->
         <div id="settingsModal" class="modal">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h2><i class="fas fa-cog"></i> Ayarlar</h2>
-                    <button id="closeModalBtn" class="close-btn">
-                        &times;
-                    </button>
+                    <h2>Ayarlar</h2>
+                    <button id="closeModalBtn" class="close-btn" aria-label="Kapat">&times;</button>
                 </div>
                 <div class="modal-body">
                     <fieldset>
-                        <legend>
-                            <i class="fas fa-clock"></i> Zaman (Dakika)
-                        </legend>
+                        <legend>Süre (dakika)</legend>
                         <div class="setting-grid">
                             <div class="setting-item">
                                 <label for="pomodoroTime">Pomodoro</label>
-                                <input
-                                    type="number"
-                                    id="pomodoroTime"
-                                    min="1"
-                                    value="25"
-                                />
+                                <input type="number" id="pomodoroTime" min="1" value="25" />
                             </div>
                             <div class="setting-item">
-                                <label for="shortBreakTime">Kısa Mola</label>
-                                <input
-                                    type="number"
-                                    id="shortBreakTime"
-                                    min="1"
-                                    value="5"
-                                />
+                                <label for="shortBreakTime">Kısa mola</label>
+                                <input type="number" id="shortBreakTime" min="1" value="5" />
                             </div>
                             <div class="setting-item">
-                                <label for="longBreakTime">Uzun Mola</label>
-                                <input
-                                    type="number"
-                                    id="longBreakTime"
-                                    min="1"
-                                    value="15"
-                                />
+                                <label for="longBreakTime">Uzun mola</label>
+                                <input type="number" id="longBreakTime" min="1" value="15" />
                             </div>
                         </div>
                     </fieldset>
 
                     <fieldset>
                         <legend>Otomasyon</legend>
-                        <div class="setting-item">
-                            <label for="autoStartBreaks"
-                                >Molaları Otomatik Başlat</label
-                            >
+                        <div class="setting-item row">
+                            <label for="autoStartBreaks">Molaları otomatik başlat</label>
                             <label class="switch">
                                 <input type="checkbox" id="autoStartBreaks" />
                                 <span class="slider round"></span>
                             </label>
                         </div>
-                        <div class="setting-item">
-                            <label for="autoStartPomodoros"
-                                >Pomodoroları Otomatik Başlat</label
-                            >
+                        <div class="setting-item row">
+                            <label for="autoStartPomodoros">Pomodoroları otomatik başlat</label>
                             <label class="switch">
-                                <input
-                                    type="checkbox"
-                                    id="autoStartPomodoros"
-                                />
+                                <input type="checkbox" id="autoStartPomodoros" />
                                 <span class="slider round"></span>
                             </label>
                         </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend>Diğer</legend>
-                        <div class="setting-item">
-                            <label for="longBreakInterval"
-                                >Uzun Mola Aralığı</label
-                            >
-                            <input
-                                type="number"
-                                id="longBreakInterval"
-                                min="1"
-                                value="4"
-                            />
+                        <div class="setting-item row">
+                            <label for="longBreakInterval">Uzun mola aralığı</label>
+                            <input type="number" id="longBreakInterval" min="1" value="4" />
                         </div>
                     </fieldset>
 
                     <fieldset>
-                        <legend><i class="fas fa-volume-up"></i> Ses</legend>
+                        <legend>Ses</legend>
                         <div class="setting-item-column">
-                            <label for="alarmSound">Alarm Sesi</label>
+                            <label for="alarmSound">Alarm sesi</label>
                             <select id="alarmSound">
                                 <option value="focusChime">Focus Chime</option>
                                 <option value="kitchen">Kitchen</option>
                                 <option value="digital">Digital</option>
                                 <option value="bell">Bell</option>
                             </select>
-                            <label for="alarmVolume">Ses Seviyesi</label>
-                            <input
-                                type="range"
-                                id="alarmVolume"
-                                min="0"
-                                max="1"
-                                step="0.01"
-                                value="0.5"
-                            />
+                            <label for="alarmVolume">Ses seviyesi</label>
+                            <input type="range" id="alarmVolume" min="0" max="1" step="0.01" value="0.5" />
                         </div>
                     </fieldset>
 
-                    <button id="saveSettingsBtn" class="main-btn">Tamam</button>
+                    <button id="saveSettingsBtn" class="main-btn">Kaydet</button>
                 </div>
             </div>
         </div>
 
+        <script src="../assets/js/site.js"></script>
         <script src="../js/pomodoro-script.js"></script>
     </body>
 </html>
