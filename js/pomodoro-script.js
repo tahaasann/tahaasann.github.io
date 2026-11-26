@@ -1,275 +1,553 @@
-// pomodoro-script.js
+/* =========================================================
+   Pomodoro — doğru süreli zamanlayıcı
+   - Süre "bitiş anı"na (Date.now) göre hesaplanır; sekme arka planda
+     yavaşlatılsa bile kayma olmaz. 25 dakika = 25 dakika.
+   - Tik sinyali Web Worker'dan gelir (tarayıcılar arka plan sekmesindeki
+     worker zamanlayıcılarını sayfa zamanlayıcıları kadar kısmaz).
+   - Alarm, başlatıldığı anda ses kartının saatine (AudioContext) önceden
+     kurulur; JS uyusa bile tam bitişte çalar. Dış ses dosyası yok.
+   - Otomatik başlatmada yeni süre, önceki sürenin gerçek bitiş anından
+     başlar; gecikme birikmez.
+   - Çalışan zamanlayıcı sayfa yenilense de kaldığı yerden sürer.
+   ========================================================= */
+(function () {
+    "use strict";
 
-// DOM Elementleri
-const minutesSpan = document.getElementById('minutes');
-const secondsSpan = document.getElementById('seconds');
-const startStopBtn = document.getElementById('startStopBtn');
-const resetBtn = document.getElementById('resetBtn');
-const settingsBtn = document.getElementById('settingsBtn');
-const modeButtons = document.querySelectorAll('.mode-btn');
-const pomodoroCountSpan = document.getElementById('pomodoroCount');
-const pomodoroStatusText = document.getElementById('pomodoroStatusText');
-const startOverlay = document.getElementById('startOverlay');
-const unlockAudioBtn = document.getElementById('unlockAudioBtn');
+    var $ = function (id) {
+        return document.getElementById(id);
+    };
 
-// Ayarlar Modalı Elementleri
-const settingsModal = document.getElementById('settingsModal');
-const closeModalBtn = document.getElementById('closeModalBtn');
-const saveSettingsBtn = document.getElementById('saveSettingsBtn');
-const pomodoroTimeInput = document.getElementById('pomodoroTime');
-const shortBreakTimeInput = document.getElementById('shortBreakTime');
-const longBreakTimeInput = document.getElementById('longBreakTime');
-const autoStartBreaksInput = document.getElementById('autoStartBreaks');
-const autoStartPomodorosInput = document.getElementById('autoStartPomodoros');
-const longBreakIntervalInput = document.getElementById('longBreakInterval');
-const alarmSoundSelect = document.getElementById('alarmSound');
-const alarmVolumeInput = document.getElementById('alarmVolume');
+    // ---------- DOM ----------
+    var minutesSpan = $("minutes");
+    var secondsSpan = $("seconds");
+    var startStopBtn = $("startStopBtn");
+    var resetBtn = $("resetBtn");
+    var settingsBtn = $("settingsBtn");
+    var modeButtons = document.querySelectorAll(".mode-btn");
+    var pomodoroCountSpan = $("pomodoroCount");
+    var pomodoroStatusText = $("pomodoroStatusText");
+    var startOverlay = $("startOverlay");
+    var unlockAudioBtn = $("unlockAudioBtn");
 
-// Zamanlayıcı Değişkenleri
-let timerInterval = null;
-let endTime = 0;
-let remainingTime = 0;
-let isRunning = false;
-let currentMode = 'pomodoro';
-let pomodoroCycle = 1;
-let isAudioUnlocked = false;
+    var settingsModal = $("settingsModal");
+    var closeModalBtn = $("closeModalBtn");
+    var saveSettingsBtn = $("saveSettingsBtn");
+    var pomodoroTimeInput = $("pomodoroTime");
+    var shortBreakTimeInput = $("shortBreakTime");
+    var longBreakTimeInput = $("longBreakTime");
+    var autoStartBreaksInput = $("autoStartBreaks");
+    var autoStartPomodorosInput = $("autoStartPomodoros");
+    var longBreakIntervalInput = $("longBreakInterval");
+    var alarmSoundSelect = $("alarmSound");
+    var alarmVolumeInput = $("alarmVolume");
+    var testSoundBtn = $("testSoundBtn");
+    var notifyInput = $("notifyEnabled");
 
-// Ayarlar
-let settings = {
-    pomodoro: 25,
-    shortBreak: 5,
-    longBreak: 15,
-    autoStartBreaks: false,
-    autoStartPomodoros: false,
-    longBreakInterval: 4,
-    alarmSound: 'focusChime',
-    alarmVolume: 0.5
-};
+    var SETTINGS_KEY = "pomodoroSettings";
+    var STATE_KEY = "pomodoroState";
+    var MODE_LABEL = { pomodoro: "Çalışma Zamanı", shortBreak: "Kısa Mola", longBreak: "Uzun Mola" };
+    var MODE_BG = { pomodoro: "bg-color", shortBreak: "secondary-accent", longBreak: "accent-color" };
 
-// GÜVENİLİR VE ÇALIŞAN SES LİNKLERİ
-const alarmSounds = {
-    focusChime: new Audio('https://freesound.org/data/previews/629/629198_11271694-lq.mp3'),
-    kitchen: new Audio('https://www.soundjay.com/buttons/sounds/button-37a.mp3'),
-    digital: new Audio('https://www.soundjay.com/buttons/sounds/button-7.mp3'),
-    bell: new Audio('https://www.soundjay.com/buttons/sounds/button-10.mp3')
-};
+    // ---------- Ayarlar ----------
+    var DEFAULTS = {
+        pomodoro: 25,
+        shortBreak: 5,
+        longBreak: 15,
+        autoStartBreaks: false,
+        autoStartPomodoros: false,
+        longBreakInterval: 4,
+        alarmSound: "focusChime",
+        alarmVolume: 0.5,
+        notify: false
+    };
 
-// ### Fonksiyonlar ###
-
-/**
- * Kullanıcının ilk etkileşimiyle seslerin "kilidini açar".
- */
-function unlockAudio() {
-    if (isAudioUnlocked) return;
-
-    Object.values(alarmSounds).forEach(sound => {
-        sound.volume = 0;
-        sound.play().then(() => {
-            sound.pause();
-            sound.currentTime = 0;
-        }).catch(error => { /* Hataları görmezden gel, bu sadece bir deneme */ });
-    });
-    isAudioUnlocked = true;
-    console.log("Ses kilidi açıldı.");
-}
-
-function updateDisplay() {
-    const minutes = Math.floor(remainingTime / 60000);
-    const seconds = Math.floor((remainingTime % 60000) / 1000);
-    minutesSpan.textContent = String(minutes).padStart(2, '0');
-    secondsSpan.textContent = String(seconds).padStart(2, '0');
-    document.title = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')} - Pomodoro`;
-}
-
-function updatePomodoroCounter() {
-    pomodoroCountSpan.textContent = `#${pomodoroCycle}`;
-    if (currentMode === 'pomodoro') {
-        pomodoroStatusText.textContent = 'Çalışma Zamanı';
-    } else if (currentMode === 'shortBreak') {
-        pomodoroStatusText.textContent = 'Kısa Mola';
-    } else {
-        pomodoroStatusText.textContent = 'Uzun Mola';
+    function clampInt(v, min, max, def) {
+        var n = parseInt(v, 10);
+        if (!isFinite(n)) return def;
+        return Math.min(max, Math.max(min, n));
     }
-}
 
-function startTimer() {
-    endTime = Date.now() + remainingTime;
-    isRunning = true;
-    startStopBtn.textContent = 'DURDUR';
-    startStopBtn.classList.add('active');
+    function readSettings() {
+        var s = {};
+        try {
+            s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {};
+        } catch (e) {}
+        var out = {};
+        Object.keys(DEFAULTS).forEach(function (k) {
+            out[k] = s[k] !== undefined ? s[k] : DEFAULTS[k];
+        });
+        out.pomodoro = clampInt(out.pomodoro, 1, 600, 25);
+        out.shortBreak = clampInt(out.shortBreak, 1, 600, 5);
+        out.longBreak = clampInt(out.longBreak, 1, 600, 15);
+        out.longBreakInterval = clampInt(out.longBreakInterval, 1, 20, 4);
+        out.alarmVolume = Math.min(1, Math.max(0, parseFloat(out.alarmVolume) || 0));
+        if (!SOUNDS[out.alarmSound]) out.alarmSound = "focusChime";
+        out.autoStartBreaks = !!out.autoStartBreaks;
+        out.autoStartPomodoros = !!out.autoStartPomodoros;
+        out.notify = !!out.notify;
+        return out;
+    }
 
-    timerInterval = setInterval(() => {
-        remainingTime = endTime - Date.now();
-        if (remainingTime <= 0) {
-            remainingTime = 0;
-            updateDisplay();
-            handleTimerEnd();
-        } else {
-            updateDisplay();
+    function durationOf(mode) {
+        return settings[mode] * 60000;
+    }
+
+    // ---------- Ses (Web Audio ile üretilir, dosya yok) ----------
+    var ctx = null;
+    var pending = null; // { at, endAt, master, nodes } — ileride çalacak alarm
+    var ringing = []; // şu an çalan alarmlar
+
+    function ensureCtx() {
+        try {
+            if (!ctx) {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return null;
+                ctx = new AC();
+            }
+            if (ctx.state === "suspended") {
+                // Bağlam açılınca bekleyen alarmı ses saatine kur
+                ctx.resume().then(function () {
+                    if (state.running && !pending) schedulePending();
+                });
+            }
+        } catch (e) {
+            return null;
         }
-    }, 250);
-}
+        return ctx;
+    }
 
-function handleTimerEnd() {
-    stopTimer();
-    playAlarmSound();
+    function tone(dest, t, freq, type, dur, peak, attack) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(peak, t + (attack || 0.006));
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g);
+        g.connect(dest);
+        o.start(t);
+        o.stop(t + dur + 0.05);
+        return o;
+    }
 
-    if (currentMode === 'pomodoro') {
-        if (pomodoroCycle > 0 && pomodoroCycle % settings.longBreakInterval === 0) {
-            switchMode('longBreak');
-        } else {
-            switchMode('shortBreak');
+    // Her ses ~4–6 sn sürer
+    var SOUNDS = {
+        focusChime: function (d, t) {
+            var n = [];
+            for (var r = 0; r < 3; r++) {
+                var b = t + r * 1.7;
+                n.push(tone(d, b, 880, "sine", 1.3, 0.55));
+                n.push(tone(d, b + 0.22, 1318.5, "sine", 1.4, 0.45));
+                n.push(tone(d, b + 0.44, 1760, "sine", 1.2, 0.3));
+            }
+            return n;
+        },
+        kitchen: function (d, t) {
+            var n = [];
+            for (var r = 0; r < 3; r++) {
+                for (var i = 0; i < 6; i++) {
+                    var b = t + r * 1.6 + i * 0.13;
+                    n.push(tone(d, b, i % 2 ? 2637 : 2349, "triangle", 0.35, 0.4, 0.002));
+                }
+            }
+            return n;
+        },
+        digital: function (d, t) {
+            var n = [];
+            for (var r = 0; r < 4; r++) {
+                for (var i = 0; i < 4; i++) {
+                    n.push(tone(d, t + r * 1.2 + i * 0.16, 1000, "square", 0.09, 0.18, 0.002));
+                }
+            }
+            return n;
+        },
+        bell: function (d, t) {
+            var n = [];
+            var partials = [
+                [1, 0.6, 3.2],
+                [2, 0.25, 2.2],
+                [2.76, 0.18, 1.6],
+                [5.4, 0.08, 0.9]
+            ];
+            for (var r = 0; r < 3; r++) {
+                var b = t + r * 2;
+                partials.forEach(function (p) {
+                    n.push(tone(d, b, 392 * p[0], "sine", p[2], p[1], 0.003));
+                });
+            }
+            return n;
         }
-        pomodoroCycle++;
-    } else {
-        switchMode('pomodoro');
+    };
+
+    function buildAlarm(at, kind, volume) {
+        var master = ctx.createGain();
+        master.gain.value = Math.max(0.0001, volume);
+        master.connect(ctx.destination);
+        var nodes = (SOUNDS[kind] || SOUNDS.focusChime)(master, at);
+        return { at: at, master: master, nodes: nodes };
     }
 
-    if ((currentMode === 'pomodoro' && settings.autoStartPomodoros) || (currentMode.includes('Break') && settings.autoStartBreaks)) {
-        startTimer();
-    }
-}
-
-function playAlarmSound() {
-    if (!isAudioUnlocked) {
-        console.warn("Ses izni alınmadığı için alarm çalınamadı. Lütfen sayfayla bir kez etkileşime geçin.");
-        return;
-    }
-    const sound = alarmSounds[settings.alarmSound];
-    if (!sound) {
-        console.error("Seçili alarm sesi bulunamadı:", settings.alarmSound);
-        return;
+    function killAlarm(a) {
+        if (!a) return;
+        a.nodes.forEach(function (n) {
+            try {
+                n.stop(0);
+            } catch (e) {}
+        });
+        try {
+            a.master.disconnect();
+        } catch (e) {}
     }
 
-    sound.volume = settings.alarmVolume;
-    let playCount = 0;
-    const maxPlays = 5;
-
-    function playRepeat() {
-        playCount++;
-        if (playCount < maxPlays) {
-            sound.currentTime = 0;
-            sound.play().catch(error => console.error("Alarm tekrar çalınamadı:", error));
-        } else {
-            sound.removeEventListener('ended', playRepeat);
-        }
+    function cancelPending() {
+        killAlarm(pending);
+        pending = null;
     }
 
-    sound.removeEventListener('ended', playRepeat);
-    sound.addEventListener('ended', playRepeat);
-
-    sound.currentTime = 0;
-    sound.play().catch(error => {
-        console.error("Alarm çalınamadı:", error);
-    });
-}
-
-function stopTimer() {
-    clearInterval(timerInterval);
-    isRunning = false;
-    startStopBtn.textContent = 'BAŞLAT';
-    startStopBtn.classList.remove('active');
-    document.title = "Pomodoro Zamanlayıcı";
-}
-
-function switchMode(mode) {
-    currentMode = mode;
-    stopTimer();
-    remainingTime = settings[mode] * 60 * 1000;
-    modeButtons.forEach(button => button.classList.toggle('active', button.dataset.mode === mode));
-    document.body.style.backgroundColor = `var(--${mode === 'pomodoro' ? 'bg-color' : (mode === 'shortBreak' ? 'secondary-accent' : 'accent-color')})`;
-    updateDisplay();
-    updatePomodoroCounter();
-}
-
-function resetTimer() {
-    stopTimer();
-    pomodoroCycle = 1;
-    switchMode('pomodoro');
-}
-
-function loadSettings() {
-    const savedSettings = JSON.parse(localStorage.getItem('pomodoroSettings'));
-    if (savedSettings) {
-        settings = { ...settings, ...savedSettings };
+    function silence() {
+        ringing.forEach(killAlarm);
+        ringing = [];
     }
-    pomodoroTimeInput.value = settings.pomodoro;
-    shortBreakTimeInput.value = settings.shortBreak;
-    longBreakTimeInput.value = settings.longBreak;
-    autoStartBreaksInput.checked = settings.autoStartBreaks;
-    autoStartPomodorosInput.checked = settings.autoStartPomodoros;
-    longBreakIntervalInput.value = settings.longBreakInterval;
-    alarmSoundSelect.value = settings.alarmSound;
-    alarmVolumeInput.value = settings.alarmVolume;
-}
 
-function saveSettings() {
-    settings.pomodoro = parseInt(pomodoroTimeInput.value);
-    settings.shortBreak = parseInt(shortBreakTimeInput.value);
-    settings.longBreak = parseInt(longBreakTimeInput.value);
-    settings.autoStartBreaks = autoStartBreaksInput.checked;
-    settings.autoStartPomodoros = autoStartPomodorosInput.checked;
-    settings.longBreakInterval = parseInt(longBreakIntervalInput.value);
-    settings.alarmSound = alarmSoundSelect.value;
-    settings.alarmVolume = parseFloat(alarmVolumeInput.value);
-
-    localStorage.setItem('pomodoroSettings', JSON.stringify(settings));
-
-    if (!isRunning) {
-        switchMode(currentMode);
+    // Çalışan sürenin bitişine alarmı önceden kur
+    function schedulePending() {
+        cancelPending();
+        if (!state.running || !ctx || ctx.state !== "running") return;
+        var inSec = (state.endAt - Date.now()) / 1000;
+        if (inSec <= 0) return;
+        pending = buildAlarm(ctx.currentTime + inSec, settings.alarmSound, settings.alarmVolume);
+        pending.endAt = state.endAt;
     }
-    pomodoroCycle = 1;
-    updatePomodoroCounter();
-}
 
-// ### Event Listener'lar ###
-
-unlockAudioBtn.addEventListener('click', () => {
-    unlockAudio();
-    startOverlay.classList.add('hidden');
-});
-
-startStopBtn.addEventListener('click', () => {
-    if (isRunning) {
-        stopTimer();
-    } else {
-        startTimer();
-    }
-});
-
-resetBtn.addEventListener('click', () => {
-    resetTimer();
-});
-
-modeButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        if (isRunning && !confirm("Zamanlayıcı çalışırken modu değiştirmek mevcut ilerlemeyi sıfırlayacak. Devam etmek istiyor musunuz?")) {
+    // Süre bittiğinde: önceden kurulan alarm çaldıysa dokunma, çalmadıysa şimdi çal
+    function ringFor(endAt) {
+        var c = ensureCtx();
+        if (pending && pending.endAt === endAt && c && c.state === "running" && c.currentTime >= pending.at - 0.3) {
+            ringing.push(pending);
+            pending = null;
             return;
         }
-        switchMode(button.dataset.mode);
-    });
-});
-
-settingsBtn.addEventListener('click', () => {
-    settingsModal.classList.add('visible');
-});
-
-closeModalBtn.addEventListener('click', () => {
-    settingsModal.classList.remove('visible');
-});
-
-saveSettingsBtn.addEventListener('click', () => {
-    saveSettings();
-    settingsModal.classList.remove('visible');
-});
-
-window.addEventListener('click', (event) => {
-    if (event.target === settingsModal) {
-        settingsModal.classList.remove('visible');
+        cancelPending();
+        if (c && c.state === "running") {
+            ringing.push(buildAlarm(c.currentTime + 0.02, settings.alarmSound, settings.alarmVolume));
+        }
     }
-});
 
-document.addEventListener('DOMContentLoaded', () => {
-    loadSettings();
-    switchMode('pomodoro');
-});
+    // ---------- Bildirim ----------
+    function notifyEnd(finishedMode, nextMode) {
+        if (!settings.notify || !("Notification" in window) || Notification.permission !== "granted") return;
+        try {
+            var n = new Notification(finishedMode === "pomodoro" ? "Pomodoro bitti" : "Mola bitti", {
+                body: "Sıradaki: " + MODE_LABEL[nextMode],
+                tag: "pomodoro",
+                icon: "../real_photos.ico"
+            });
+            n.onclick = function () {
+                window.focus();
+                n.close();
+            };
+        } catch (e) {}
+    }
+
+    // ---------- Durum ----------
+    var settings = readSettings();
+    var state = {
+        mode: "pomodoro",
+        cycle: 1,
+        running: false,
+        endAt: 0,
+        remaining: durationOf("pomodoro")
+    };
+
+    function saveState() {
+        try {
+            localStorage.setItem(STATE_KEY, JSON.stringify(state));
+        } catch (e) {}
+    }
+
+    function restoreState() {
+        var s = null;
+        try {
+            s = JSON.parse(localStorage.getItem(STATE_KEY));
+        } catch (e) {}
+        if (!s || !MODE_LABEL[s.mode]) return false;
+        state.mode = s.mode;
+        state.cycle = clampInt(s.cycle, 1, 9999, 1);
+        state.running = !!s.running && typeof s.endAt === "number";
+        state.endAt = s.endAt || 0;
+        state.remaining = typeof s.remaining === "number" && s.remaining > 0 ? s.remaining : durationOf(s.mode);
+        // Sayfa çok uzun süre kapalı kaldıysa (1 saatten fazla geçmiş bitiş) zinciri sürdürme
+        if (state.running && Date.now() - state.endAt > 3600000) {
+            state.running = false;
+            state.remaining = durationOf(state.mode);
+        }
+        if (!state.running && state.remaining > durationOf(state.mode)) state.remaining = durationOf(state.mode);
+        return state.running;
+    }
+
+    // Bir sürenin bitişini işler; endedAt = gerçek bitiş anı
+    function completePeriod(endedAt) {
+        var finished = state.mode;
+        var next;
+        if (finished === "pomodoro") {
+            next = state.cycle % settings.longBreakInterval === 0 ? "longBreak" : "shortBreak";
+        } else {
+            next = "pomodoro";
+            state.cycle++;
+        }
+        state.mode = next;
+        var auto = next === "pomodoro" ? settings.autoStartPomodoros : settings.autoStartBreaks;
+        if (auto) {
+            state.running = true;
+            state.endAt = endedAt + durationOf(next); // kayma yok: önceki bitişten başlar
+        } else {
+            state.running = false;
+            state.remaining = durationOf(next);
+        }
+    }
+
+    function tick() {
+        if (state.running) {
+            var now = Date.now();
+            if (now >= state.endAt) {
+                // Bilgisayar uyku vb. nedeniyle birden çok periyot geçtiyse hepsini işle,
+                // ama alarmı ve bildirimi yalnızca en son biten periyot için ver.
+                var guard = 0;
+                var lastEnded = 0;
+                var lastFinished = state.mode;
+                while (state.running && now >= state.endAt && guard < 100) {
+                    lastEnded = state.endAt;
+                    lastFinished = state.mode;
+                    completePeriod(lastEnded);
+                    guard++;
+                }
+                ringFor(lastEnded);
+                notifyEnd(lastFinished, state.mode);
+                saveState();
+                schedulePending();
+            }
+        }
+        render();
+    }
+
+    // ---------- Görünüm ----------
+    var lastShown = "";
+    function render() {
+        var ms = state.running ? Math.max(0, state.endAt - Date.now()) : state.remaining;
+        var total = Math.ceil(ms / 1000);
+        var m = Math.floor(total / 60);
+        var s = total % 60;
+        var mm = (m < 10 ? "0" : "") + m;
+        var ss = (s < 10 ? "0" : "") + s;
+        var key = mm + ss + state.mode + state.running + state.cycle;
+        if (key === lastShown) return;
+        lastShown = key;
+
+        minutesSpan.textContent = mm;
+        secondsSpan.textContent = ss;
+        document.title = state.running ? mm + ":" + ss + " · " + MODE_LABEL[state.mode] : "Pomodoro Zamanlayıcı";
+        startStopBtn.textContent = state.running ? "DURDUR" : "BAŞLAT";
+        startStopBtn.classList.toggle("active", state.running);
+        modeButtons.forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-mode") === state.mode);
+        });
+        document.body.style.backgroundColor = "var(--" + MODE_BG[state.mode] + ")";
+        pomodoroCountSpan.textContent = "#" + state.cycle;
+        pomodoroStatusText.textContent = MODE_LABEL[state.mode];
+    }
+
+    // ---------- Eylemler ----------
+    function start() {
+        ensureCtx();
+        silence();
+        if (state.remaining <= 0) state.remaining = durationOf(state.mode);
+        state.endAt = Date.now() + state.remaining;
+        state.running = true;
+        saveState();
+        schedulePending();
+        render();
+    }
+
+    function pause() {
+        state.remaining = Math.max(0, state.endAt - Date.now());
+        state.running = false;
+        cancelPending();
+        saveState();
+        render();
+    }
+
+    function setMode(mode) {
+        cancelPending();
+        silence();
+        state.mode = mode;
+        state.running = false;
+        state.remaining = durationOf(mode);
+        saveState();
+        render();
+    }
+
+    function reset() {
+        state.cycle = 1;
+        setMode("pomodoro");
+    }
+
+    // ---------- Ayarlar modalı ----------
+    function fillSettingsForm() {
+        pomodoroTimeInput.value = settings.pomodoro;
+        shortBreakTimeInput.value = settings.shortBreak;
+        longBreakTimeInput.value = settings.longBreak;
+        autoStartBreaksInput.checked = settings.autoStartBreaks;
+        autoStartPomodorosInput.checked = settings.autoStartPomodoros;
+        longBreakIntervalInput.value = settings.longBreakInterval;
+        alarmSoundSelect.value = settings.alarmSound;
+        alarmVolumeInput.value = settings.alarmVolume;
+        notifyInput.checked = settings.notify && "Notification" in window && Notification.permission === "granted";
+        if (!("Notification" in window)) notifyInput.disabled = true;
+    }
+
+    function saveSettings() {
+        var prevDuration = durationOf(state.mode);
+        settings.pomodoro = clampInt(pomodoroTimeInput.value, 1, 600, settings.pomodoro);
+        settings.shortBreak = clampInt(shortBreakTimeInput.value, 1, 600, settings.shortBreak);
+        settings.longBreak = clampInt(longBreakTimeInput.value, 1, 600, settings.longBreak);
+        settings.longBreakInterval = clampInt(longBreakIntervalInput.value, 1, 20, settings.longBreakInterval);
+        settings.autoStartBreaks = autoStartBreaksInput.checked;
+        settings.autoStartPomodoros = autoStartPomodorosInput.checked;
+        settings.alarmSound = alarmSoundSelect.value;
+        settings.alarmVolume = Math.min(1, Math.max(0, parseFloat(alarmVolumeInput.value) || 0));
+        settings.notify = notifyInput.checked;
+        try {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+
+        if (state.running) {
+            // Süren periyot olduğu gibi devam eder; yeni süreler sonraki periyotta geçerli.
+            schedulePending(); // ses/ses seviyesi değiştiyse alarmı yeniden kur
+        } else if (state.remaining === prevDuration || state.remaining > durationOf(state.mode)) {
+            // Başlamamış (veya artık süreden uzun) sayaç yeni süreye uyar
+            state.remaining = durationOf(state.mode);
+            saveState();
+        }
+        lastShown = "";
+        render();
+    }
+
+    notifyInput.addEventListener("change", function () {
+        if (!notifyInput.checked || !("Notification" in window)) return;
+        if (Notification.permission === "granted") return;
+        Notification.requestPermission().then(function (p) {
+            notifyInput.checked = p === "granted";
+        });
+    });
+
+    testSoundBtn.addEventListener("click", function () {
+        var c = ensureCtx();
+        if (!c) return;
+        silence();
+        var vol = Math.min(1, Math.max(0, parseFloat(alarmVolumeInput.value) || 0));
+        var a = buildAlarm(c.currentTime + 0.05, alarmSoundSelect.value, vol);
+        ringing.push(a);
+    });
+
+    // ---------- Olaylar ----------
+    startStopBtn.addEventListener("click", function () {
+        if (state.running) pause();
+        else start();
+    });
+
+    resetBtn.addEventListener("click", reset);
+
+    modeButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            var mode = button.getAttribute("data-mode");
+            if (mode === state.mode && !state.running) return;
+            if (state.running && !confirm("Zamanlayıcı çalışıyor. Mod değiştirilirse mevcut süre sıfırlanacak. Devam edilsin mi?")) {
+                return;
+            }
+            setMode(mode);
+        });
+    });
+
+    settingsBtn.addEventListener("click", function () {
+        fillSettingsForm();
+        settingsModal.classList.add("visible");
+    });
+    closeModalBtn.addEventListener("click", function () {
+        settingsModal.classList.remove("visible");
+    });
+    saveSettingsBtn.addEventListener("click", function () {
+        saveSettings();
+        settingsModal.classList.remove("visible");
+    });
+    window.addEventListener("click", function (e) {
+        if (e.target === settingsModal) settingsModal.classList.remove("visible");
+    });
+
+    unlockAudioBtn.addEventListener("click", function () {
+        ensureCtx();
+        schedulePending();
+        startOverlay.classList.add("hidden");
+    });
+
+    document.addEventListener("keydown", function (e) {
+        if (settingsModal.classList.contains("visible")) {
+            if (e.key === "Escape") settingsModal.classList.remove("visible");
+            return;
+        }
+        if (e.code === "Space" && e.target === document.body) {
+            e.preventDefault();
+            startStopBtn.click();
+        }
+    });
+
+    // ---------- Tik kaynağı ----------
+    function startTicker() {
+        try {
+            var src =
+                "var t=null;onmessage=function(e){clearInterval(t);if(e.data==='start'){t=setInterval(function(){postMessage(0)},250);}};";
+            var url = URL.createObjectURL(new Blob([src], { type: "text/javascript" }));
+            var w = new Worker(url);
+            w.onmessage = tick;
+            w.postMessage("start");
+        } catch (e) {
+            setInterval(tick, 250);
+        }
+        // Sekmeye geri dönüldüğünde anında güncelle
+        document.addEventListener("visibilitychange", function () {
+            tick();
+            if (document.visibilityState === "visible" && ctx && ctx.state === "suspended") {
+                ctx.resume().then(schedulePending);
+            }
+        });
+        window.addEventListener("focus", tick);
+        window.addEventListener("pageshow", tick);
+    }
+
+    // ---------- Başlangıç ----------
+    var resumedRunning = restoreState();
+    tick();
+    render();
+    startTicker();
+    // Sayfa yenilendiğinde zamanlayıcı çalışıyorsa alarm sesi için bir dokunuş iste
+    if (state.running && resumedRunning) startOverlay.classList.remove("hidden");
+
+    window.addEventListener("pagehide", saveState);
+
+    // Teşhis için (konsoldan okunur): zamanlayıcı ve alarm durumu
+    window.__pomodoro = {
+        state: state,
+        settings: function () {
+            return settings;
+        },
+        tick: tick,
+        debug: function () {
+            return {
+                audio: ctx ? ctx.state : "none",
+                alarmInSec: pending && ctx ? +(pending.at - ctx.currentTime).toFixed(2) : null,
+                timerInSec: state.running ? +((state.endAt - Date.now()) / 1000).toFixed(2) : null,
+                ringing: ringing.length
+            };
+        }
+    };
+})();

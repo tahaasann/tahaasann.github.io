@@ -323,8 +323,21 @@ legend {
     font: 15px var(--font);
 }
 
+.setting-grid .setting-item {
+    min-width: 0;
+}
+
+.setting-grid input[type="number"] {
+    width: 100%;
+    min-width: 0;
+}
+
 .setting-item.row input[type="number"] {
     width: 84px;
+}
+
+.modal-content {
+    overflow-x: hidden;
 }
 
 .modal input:focus,
@@ -387,6 +400,22 @@ input:checked + .slider {
 
 input:checked + .slider::before {
     transform: translateX(20px);
+}
+
+.test-btn {
+    align-self: flex-start;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font: 500 13.5px var(--font);
+    cursor: pointer;
+}
+
+.test-btn:hover {
+    background: rgba(255, 255, 255, 0.09);
 }
 
 #saveSettingsBtn {

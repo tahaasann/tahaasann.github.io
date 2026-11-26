@@ -18,13 +18,13 @@
     <body>
         <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
 
-        <!-- Başlangıç ekranı (tarayıcı ses izni için) -->
-        <div id="startOverlay" class="start-overlay">
+        <!-- Sayfa yenilendiğinde süren bir zamanlayıcı varsa: alarm sesi için bir dokunuş gerekir -->
+        <div id="startOverlay" class="start-overlay hidden">
             <div class="start-card">
-                <div class="eyebrow">Odak modu</div>
+                <div class="eyebrow">Zamanlayıcı devam ediyor</div>
                 <h1>Pomodoro</h1>
-                <p>Alarm seslerinin çalabilmesi için başlatman gerekiyor.</p>
-                <button id="unlockAudioBtn" class="main-btn">Zamanlayıcıyı başlat</button>
+                <p>Süre kaldığı yerden işliyor. Alarmın çalabilmesi için tarayıcı bir dokunuş istiyor.</p>
+                <button id="unlockAudioBtn" class="main-btn">Devam et</button>
             </div>
         </div>
 
@@ -144,6 +144,14 @@
                             </select>
                             <label for="alarmVolume">Ses seviyesi</label>
                             <input type="range" id="alarmVolume" min="0" max="1" step="0.01" value="0.5" />
+                            <button type="button" id="testSoundBtn" class="test-btn">▶ Sesi dene</button>
+                        </div>
+                        <div class="setting-item row">
+                            <label for="notifyEnabled">Süre bitince bildirim göster</label>
+                            <label class="switch">
+                                <input type="checkbox" id="notifyEnabled" />
+                                <span class="slider round"></span>
+                            </label>
                         </div>
                     </fieldset>
 
