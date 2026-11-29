@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <title>10 Parmak — Türkçe Q klavye kursu</title>
+        <meta
+            name="description"
+            content="Türkçe Q klavyede 10 parmak hızlı yazmayı adım adım öğreten, zayıf tuşlarına göre kendini ayarlayan akıcı kurs."
+        />
+        <meta name="theme-color" content="#07080b" />
+        <link rel="icon" href="../real_photos.ico" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="../assets/css/site.css" />
+        <link rel="stylesheet" href="app.css" />
+    </head>
+    <body>
+        <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+                <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z" /></symbol>
+                <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none" /><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" /></g></symbol>
+                <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none" /><path d="m16 9.5 5 5M21 9.5l-5 5" /></g></symbol>
+                <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></g></symbol>
+                <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11" /></symbol>
+                <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.2 2.5 4.6 13.4a.8.8 0 0 0 .63 1.3H11l-1.2 6.8c-.1.6.66.93 1.04.45l8.6-10.9a.8.8 0 0 0-.63-1.3H13l1.24-6.8c.1-.6-.66-.93-1.04-.45z" /></symbol>
+                <symbol id="i-brain" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5a3 3 0 0 0-3 3 3 3 0 0 0-2 5.2A3 3 0 0 0 6 18a3 3 0 0 0 3 1.5h0a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2z" /><path d="M15 4.5a3 3 0 0 1 3 3 3 3 0 0 1 2 5.2A3 3 0 0 1 18 18a3 3 0 0 1-3 1.5h0a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2z" /></g></symbol>
+                <symbol id="i-quote" viewBox="0 0 24 24"><path fill="currentColor" d="M5 17.5c0-4.6 1.6-7.8 5.1-10l1 1.4c-2 1.6-2.9 3.2-3.1 5h2.3a1.7 1.7 0 0 1 1.7 1.7v2.2a1.7 1.7 0 0 1-1.7 1.7H6.7A1.7 1.7 0 0 1 5 17.8zm8 0c0-4.6 1.6-7.8 5.1-10l1 1.4c-2 1.6-2.9 3.2-3.1 5h2.3a1.7 1.7 0 0 1 1.7 1.7v2.2a1.7 1.7 0 0 1-1.7 1.7h-3.5a1.7 1.7 0 0 1-1.7-1.7z" /></symbol>
+                <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 2.6c.4 3-1 4.6-2.6 6.3C8.4 10.6 6.5 12.5 6.5 15.6A5.5 5.5 0 0 0 12 21a5.5 5.5 0 0 0 5.5-5.4c0-2.1-.9-3.8-2-5-.2 1.3-.8 2.3-1.8 2.8.4-3.6-.6-7.6-1.1-10.8z" /></symbol>
+                <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3.2 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.5l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" /></symbol>
+            </defs>
+        </svg>
+
+        <div class="bg-fx" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+        <header class="nav solid" id="nav">
+            <div class="container">
+                <a href="../index.html" class="brand" aria-label="Taha S. Asan — ana sayfa"
+                    ><span class="brand-mark">TA</span><span>Taha S. Asan <small>/ AI Engineer</small></span></a
+                >
+                <ul class="nav-links">
+                    <li><a href="#kurs">Kurs</a></li>
+                    <li><a href="#modlar">Antrenman</a></li>
+                    <li><a href="#istatistik">İstatistik</a></li>
+                    <li><a href="../html/pomodoro.html">Pomodoro</a></li>
+                    <li><a href="../index.html">← Portfolyo</a></li>
+                </ul>
+                <div class="nav-right">
+                    <button class="icon-toggle" id="soundBtn" type="button" title="Ses" aria-label="Sesi aç/kapat">
+                        <svg><use href="#i-sound" /></svg>
+                    </button>
+                    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menü" aria-expanded="false">
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===================== ANA EKRAN ===================== -->
+        <main class="home" id="home">
+            <div class="container">
+                <section class="hero">
+                    <div class="hero-copy">
+                        <div class="eyebrow">10 parmak · Türkçe Q</div>
+                        <h1>Bakmadan, <span class="grad-text">akıcı</span> ve hızlı yaz.</h1>
+                        <p class="lead">
+                            Kısa, ritimli turlar. Her turda bir adım: yeni tuşlar açılır, zayıf olduğun harfler daha sık
+                            gelir, hayalet imleç seni bir tık daha hızlı yazmaya çağırır.
+                        </p>
+                        <div class="hero-cta">
+                            <button class="cta" id="continueBtn" type="button">
+                                <svg><use href="#i-play" /></svg>
+                                <span>
+                                    <b id="continueTitle">Kursa başla</b>
+                                    <small id="continueSub">1. aşama · İşaret parmakları</small>
+                                </span>
+                                <kbd>Enter</kbd>
+                            </button>
+                        </div>
+                        <div class="warn" id="layoutWarn" hidden></div>
+                        <div class="warn soft" id="touchWarn" hidden>
+                            Bu kurs fiziksel klavye için tasarlandı. Telefonda gezinebilirsin ama asıl çalışma bilgisayarda.
+                        </div>
+                    </div>
+
+                    <div class="me panel">
+                        <div class="lvl">
+                            <div class="lvl-ring">
+                                <svg viewBox="0 0 64 64" aria-hidden="true">
+                                    <circle cx="32" cy="32" r="27" class="lr-bg" />
+                                    <circle cx="32" cy="32" r="27" class="lr-fg" id="lvlRing" />
+                                </svg>
+                                <b id="lvlNum">1</b>
+                            </div>
+                            <div>
+                                <div class="lvl-title">Seviye <span id="lvlNum2">1</span></div>
+                                <div class="lvl-sub mono" id="lvlXp">0 / 140 XP</div>
+                            </div>
+                        </div>
+                        <div class="me-grid">
+                            <div class="me-stat">
+                                <svg class="ms-ico flame"><use href="#i-flame" /></svg>
+                                <b id="streakNum">0</b><span>gün seri</span>
+                            </div>
+                            <div class="me-stat">
+                                <svg class="ms-ico bolt"><use href="#i-bolt" /></svg>
+                                <b id="bestWpm">–</b><span>en iyi WPM</span>
+                            </div>
+                            <div class="me-stat">
+                                <svg class="ms-ico star"><use href="#i-star" /></svg>
+                                <b id="starNum">0</b><span>yıldız</span>
+                            </div>
+                        </div>
+                        <div class="goal">
+                            <div class="goal-head">
+                                <span>Bugünkü hedef</span><span class="mono" id="goalText">0 / 10 dk</span>
+                            </div>
+                            <div class="goal-bar"><i id="goalFill"></i></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kurs -->
+                <section class="block" id="kurs">
+                    <div class="block-head">
+                        <div>
+                            <h2>Kurs yolu</h2>
+                            <p>Her aşamada 3 kısa tur: ısınma, karışık, kelimeler. %90 doğrulukla geçersin; yıldızlar hızınla gelir.</p>
+                        </div>
+                        <span class="pill-stat mono" id="courseProgress">0 / 18 aşama</span>
+                    </div>
+                    <ol class="stages" id="stages"></ol>
+                </section>
+
+                <!-- Modlar -->
+                <section class="block" id="modlar">
+                    <div class="block-head">
+                        <div>
+                            <h2>Antrenman</h2>
+                            <p>Kursun yanında, açtığın tuşlarla serbest çalış. Hepsi zayıf tuşlarını takip eder.</p>
+                        </div>
+                    </div>
+                    <div class="modes">
+                        <article class="mode panel">
+                            <div class="mode-ico c1"><svg><use href="#i-brain" /></svg></div>
+                            <h3>Akıllı antrenman</h3>
+                            <p>60 saniye. En çok takıldığın harfler kelimelere gizlenerek önüne gelir.</p>
+                            <div class="focus-keys" id="focusKeys"><span class="muted">Biraz yazınca zayıf tuşların burada belirecek.</span></div>
+                            <button class="mode-btn" data-mode="smart" type="button">Başlat</button>
+                        </article>
+                        <article class="mode panel">
+                            <div class="mode-ico c2"><svg><use href="#i-bolt" /></svg></div>
+                            <h3>Hız koşusu</h3>
+                            <p>Süre dolana kadar yaz. Hayalet imleç, kendi rekorunun hızında koşar.</p>
+                            <div class="pb mono" id="sprintPb">Rekor yok</div>
+                            <div class="mode-row">
+                                <button class="mode-btn" data-mode="sprint30" type="button">30 sn</button>
+                                <button class="mode-btn" data-mode="sprint60" type="button">60 sn</button>
+                            </div>
+                        </article>
+                        <article class="mode panel">
+                            <div class="mode-ico c3"><svg><use href="#i-quote" /></svg></div>
+                            <h3>Atasözleri</h3>
+                            <p>Büyük harf, virgül ve noktayla gerçek cümleler. Kursun sonunda tam açılır.</p>
+                            <div class="pb mono" id="proverbInfo">3 atasözü · süresiz</div>
+                            <button class="mode-btn" data-mode="proverb" type="button">Başlat</button>
+                        </article>
+                        <article class="mode panel prefs">
+                            <h3>Tercihler</h3>
+                            <label class="pref"><span>Hayalet imleç<small>Hedef hızında ilerler, onu geçmeye çalış.</small></span><input type="checkbox" id="prefGhost" /><i></i></label>
+                            <label class="pref"><span>Ekrana bakmadan<small>Ekran klavyesini gizler; ezberini sınar.</small></span><input type="checkbox" id="prefBlind" /><i></i></label>
+                            <label class="pref"><span>Tuş sesi</span><input type="checkbox" id="prefSound" /><i></i></label>
+                            <div class="pref">
+                                <span>Günlük hedef</span>
+                                <div class="seg-ctl" id="goalCtl">
+                                    <button type="button" data-goal="5">5</button><button type="button" data-goal="10">10</button
+                                    ><button type="button" data-goal="15">15</button><button type="button" data-goal="20">20</button>
+                                    <small>dk</small>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- İstatistik -->
+                <section class="block" id="istatistik">
+                    <div class="block-head">
+                        <div>
+                            <h2>İstatistik</h2>
+                            <p>Her tuş vuruşun ölçülür; hızın ve doğruluğun zamanla nasıl değişiyor, burada.</p>
+                        </div>
+                        <span class="pill-stat mono" id="totals">0 tur · 0 dk</span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="panel chart-card">
+                            <div class="card-head"><h3>Hız eğrisi</h3><span class="muted mono" id="trendInfo">son 40 tur</span></div>
+                            <div class="trend" id="trend"><p class="empty">İlk turlarını bitirince eğrin burada çizilecek.</p></div>
+                        </div>
+                        <div class="panel heat-card">
+                            <div class="card-head">
+                                <h3>Tuş haritası</h3>
+                                <span class="legend"><i class="g"></i>rahat <i class="y"></i>orta <i class="r"></i>zorlanıyor</span>
+                            </div>
+                            <div class="kbd mini" id="heat"></div>
+                            <div class="weak" id="weakList"></div>
+                        </div>
+                        <div class="panel badges-card">
+                            <div class="card-head"><h3>Rozetler</h3><span class="muted mono" id="badgeCount">0 / 0</span></div>
+                            <div class="badges" id="badges"></div>
+                        </div>
+                    </div>
+                    <div class="danger-row"><button class="link-btn" id="resetAll" type="button">Tüm ilerlemeyi sıfırla</button></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- ===================== ÇALIŞMA EKRANI ===================== -->
+        <section class="drill" id="drill" hidden aria-label="Yazma alıştırması">
+            <div class="drill-top">
+                <button class="back" id="backBtn" type="button" title="Menü (Esc)" aria-label="Menüye dön"><svg><use href="#i-x" /></svg></button>
+                <div class="drill-title">
+                    <b id="drillTitle">Aşama 1 · İşaret parmakları</b>
+                    <span id="drillSub">Isınma · 1/3</span>
+                </div>
+                <div class="hud">
+                    <div><b id="hudWpm">0</b><span>WPM</span></div>
+                    <div><b id="hudAcc">100</b><span>% doğru</span></div>
+                    <div class="combo" id="hudComboBox"><b id="hudCombo">0</b><span>kombo</span></div>
+                    <div><b id="hudLeft">0%</b><span id="hudLeftLabel">ilerleme</span></div>
+                </div>
+            </div>
+            <div class="drill-progress"><i id="drillBar"></i></div>
+
+            <div class="stagebox">
+                <!-- Aşama tanıtımı -->
+                <div class="intro" id="intro" hidden>
+                    <div class="intro-keys" id="introKeys"></div>
+                    <h2 id="introTitle">Yeni tuşlar</h2>
+                    <p id="introTip"></p>
+                    <div class="intro-task" id="introTask"></div>
+                </div>
+
+                <!-- Metin -->
+                <div class="board" id="board">
+                    <div class="ghost-tag" id="ghostTag" hidden></div>
+                    <div class="text" id="text">
+                        <div class="text-inner" id="textInner"></div>
+                        <div class="caret" id="caret"></div>
+                        <div class="ghost" id="ghost" hidden></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hint" id="hint"><span class="finger-dot" id="hintDot"></span><span id="hintText">Başlamak için yazmaya başla</span></div>
+
+            <div class="kbd-wrap" id="kbdWrap">
+                <div class="kbd" id="kbd"></div>
+                <div class="hands" id="hands"></div>
+            </div>
+            <p class="drill-keys">
+                <kbd>Esc</kbd> menü <kbd>Tab</kbd> baştan <span id="capsWarn" class="caps" hidden>Caps Lock açık</span>
+            </p>
+        </section>
+
+        <!-- ===================== SONUÇ ===================== -->
+        <div class="result" id="result" hidden role="dialog" aria-modal="true" aria-labelledby="resTitle">
+            <div class="res-card">
+                <div class="res-top">
+                    <div class="res-kicker" id="resKicker">Tur tamam</div>
+                    <h2 id="resTitle">Harika gidiyorsun</h2>
+                    <div class="res-stars" id="resStars"></div>
+                </div>
+                <div class="res-main">
+                    <div class="res-big"><b id="resWpm">0</b><span>WPM</span><em id="resDelta"></em></div>
+                    <div class="res-cells">
+                        <div><b id="resAcc">0%</b><span>doğruluk</span></div>
+                        <div><b id="resTime">0 sn</b><span>süre</span></div>
+                        <div><b id="resCombo">0</b><span>en uzun kombo</span></div>
+                        <div class="xp"><b id="resXp">+0</b><span>XP</span></div>
+                    </div>
+                </div>
+                <div class="res-chart" id="resChart"></div>
+                <div class="res-ghost" id="resGhost"></div>
+                <p class="res-coach" id="resCoach"></p>
+                <div class="res-weak" id="resWeak"></div>
+                <div class="res-actions">
+                    <button class="ghost-btn" id="resMenu" type="button"><kbd>Esc</kbd> Menü</button>
+                    <button class="ghost-btn" id="resRetry" type="button"><kbd>Tab</kbd> Tekrar</button>
+                    <button class="cta small" id="resNext" type="button"><span id="resNextText">Devam</span> <kbd>Enter</kbd></button>
+                </div>
+            </div>
+            <canvas class="confetti" id="confetti"></canvas>
+        </div>
+
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <script src="../assets/js/site.js"></script>
+        <script src="data.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
