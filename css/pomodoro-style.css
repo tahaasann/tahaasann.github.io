@@ -157,8 +157,9 @@ button {
     position: relative;
 }
 
-/* Nabız halkası yalnızca transform + opacity ile canlanır: her karede yeniden
-   boyama gerektirmez, tarayıcı bunu birleştiricide (compositor) yürütür. */
+/* Nabız halkası yalnızca transform + opacity ile canlanır ve yalnızca başlatınca
+   üç kez atar. Sonsuz animasyon, ucuz olsa bile ekran kartını her ekran
+   karesinde (60–144 Hz) uyandırır; sayaç zaten her saniye değişiyor. */
 .phase-dot::after {
     content: "";
     position: absolute;
@@ -169,10 +170,10 @@ button {
 }
 
 body.running .phase-dot::after {
-    animation: pulse 1.8s ease-out infinite;
+    animation: pomo-pulse 1.8s ease-out 3;
 }
 
-@keyframes pulse {
+@keyframes pomo-pulse {
     0% {
         transform: scale(1);
         opacity: 1;
@@ -298,13 +299,15 @@ body.running .phase-dot::after {
     font-size: clamp(46px, 12vw, 64px);
 }
 
+/* Duraklatınca rakamlar üç kez yanıp söner, sonra soluk kalır. */
 body.paused .time {
-    animation: blink 1.6s ease-in-out infinite;
+    opacity: 0.5;
+    animation: pomo-blink 1.6s ease-in-out 3;
 }
 
-@keyframes blink {
+@keyframes pomo-blink {
     50% {
-        opacity: 0.45;
+        opacity: 1;
     }
 }
 
@@ -502,8 +505,9 @@ body.running .play {
     content: "";
     position: absolute;
     inset: 0;
-    width: calc(var(--p, 0) * 100%);
     background: var(--c);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left center;
     opacity: 0.9;
 }
 

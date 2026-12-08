@@ -371,6 +371,31 @@
     function silence() {
         ringing.forEach(killAlarm);
         ringing = [];
+        busyUntil = 0;
+    }
+
+    // Açık bir AudioContext sessizken bile ses iş parçacığını sürekli çalıştırır.
+    // Sayaç durmuşken, ortam sesi ve çalan alarm yokken askıya alınır; başlatınca
+    // ensureCtx() yeniden açar. Sayaç çalışırken açık kalır: alarm ses kartının
+    // saatine önceden kurulduğu için tam bitişte çalabilmesi buna bağlıdır.
+    var busyUntil = 0; // ctx saatiyle, çalan alarmın bitişi
+    var idleTimer = null;
+    function ring(a) {
+        ringing.push(a);
+        busyUntil = Math.max(busyUntil, a.at + 7); // her alarm ~4–6 sn
+        scheduleAudioIdle();
+    }
+    function scheduleAudioIdle() {
+        clearTimeout(idleTimer);
+        idleTimer = null;
+        if (!ctx || ctx.state !== "running" || T.running || amb) return;
+        var wait = Math.max(0, busyUntil - ctx.currentTime) + 3;
+        idleTimer = setTimeout(function () {
+            idleTimer = null;
+            if (ctx && ctx.state === "running" && !T.running && !amb && ctx.currentTime >= busyUntil) {
+                ctx.suspend().catch(function () {});
+            }
+        }, wait * 1000);
     }
 
     function schedulePending() {
@@ -385,12 +410,12 @@
     // Süre bittiğinde: önceden kurulan alarm çaldıysa dokunma, çalmadıysa şimdi çal
     function ringFor(endAt) {
         if (pending && pending.endAt === endAt && audioOk() && ctx.currentTime >= pending.at - 0.3) {
-            ringing.push(pending);
+            ring(pending);
             pending = null;
             return;
         }
         cancelPending();
-        if (audioOk()) ringing.push(buildAlarm(ctx.currentTime + 0.02, S.sound, S.volume));
+        if (audioOk()) ring(buildAlarm(ctx.currentTime + 0.02, S.sound, S.volume));
     }
 
     // ---------- Ortam sesi ----------
@@ -522,6 +547,7 @@
                 a.gain.disconnect();
             } catch (e) {}
         }, 1300);
+        scheduleAudioIdle();
     }
 
     function ambientWanted() {
@@ -756,6 +782,7 @@
         updateAmbient();
         updateWake();
         render(true);
+        scheduleAudioIdle();
     }
 
     // =====================================================
@@ -816,6 +843,15 @@
         return Math.floor(m / 60) + " sa " + (m % 60 ? (m % 60) + " dk" : "");
     }
 
+    // DOM'a yalnızca değişen değeri yaz: aynı metni yeniden atamak da stil
+    // hesabı, yerleşim ve boyama tetikler.
+    function setText(node, s) {
+        if (node.textContent !== s) node.textContent = s;
+    }
+    function setAttr(node, name, v) {
+        if (node.getAttribute(name) !== v) node.setAttribute(name, v);
+    }
+
     var lastKey = "";
     var trackKey = "";
     function render(force) {
@@ -829,26 +865,36 @@
         lastKey = key;
 
         var txt = fmt(sec);
-        el.body.classList.remove("m-focus", "m-short", "m-long");
-        el.body.classList.add("m-" + m);
+        ["focus", "short", "long"].forEach(function (x) {
+            el.body.classList.toggle("m-" + x, x === m);
+        });
         el.body.classList.toggle("running", T.running);
         el.body.classList.toggle("paused", paused);
 
-        el.time.textContent = txt;
+        setText(el.time, txt);
         el.time.classList.toggle("long", sec >= 6000);
-        el.dialLabel.textContent = MODE_NAME[m];
-        el.pill.textContent =
-            m === "focus" ? "Odak " + focusNo(T.step) + "/" + S.interval : m === "short" ? "Kısa mola" : "Uzun mola · döngü tamam";
+        setText(el.dialLabel, MODE_NAME[m]);
+        setText(
+            el.pill,
+            m === "focus" ? "Odak " + focusNo(T.step) + "/" + S.interval : m === "short" ? "Kısa mola" : "Uzun mola · döngü tamam"
+        );
 
-        if (T.running) el.dialSub.textContent = "Bitiş saati " + clock(T.endAt);
-        else if (paused) el.dialSub.textContent = "Duraklatıldı · devam edersen " + clock(now + rem);
-        else el.dialSub.textContent = "Şimdi başlarsan bitiş " + clock(now + rem);
+        setText(
+            el.dialSub,
+            T.running
+                ? "Bitiş saati " + clock(T.endAt)
+                : paused
+                ? "Duraklatıldı · devam edersen " + clock(now + rem)
+                : "Şimdi başlarsan bitiş " + clock(now + rem)
+        );
 
-        el.playIcon.setAttribute("href", T.running ? "#i-pause" : "#i-play");
-        el.playText.textContent = T.running ? "Duraklat" : paused ? "Devam et" : "Başlat";
-        el.playBtn.setAttribute("aria-label", el.playText.textContent);
+        var play = T.running ? "Duraklat" : paused ? "Devam et" : "Başlat";
+        setAttr(el.playIcon, "href", T.running ? "#i-pause" : "#i-play");
+        setText(el.playText, play);
+        setAttr(el.playBtn, "aria-label", play);
 
-        document.title = T.running ? txt + " · " + MODE_NAME[m] : paused ? "⏸ " + txt + " · " + MODE_NAME[m] : "Pomodoro";
+        var title = T.running ? txt + " · " + MODE_NAME[m] : paused ? "⏸ " + txt + " · " + MODE_NAME[m] : "Pomodoro";
+        if (document.title !== title) document.title = title;
 
         renderTrack();
         renderFocusTask();
@@ -877,21 +923,23 @@
         var next = (T.step + 1) % n;
         var nm = modeAt(next);
         var auto = nm === "focus" ? S.autoFocus : S.autoBreaks;
-        el.flowNext.textContent = "Sıradaki: " + MODE_NAME[nm] + " · " + minutesAt(next) + " dk" + (auto ? " · otomatik" : "");
+        setText(el.flowNext, "Sıradaki: " + MODE_NAME[nm] + " · " + minutesAt(next) + " dk" + (auto ? " · otomatik" : ""));
         var left = S.interval - focusNo(T.step) + (mode() === "focus" ? 1 : 0);
-        el.flowHint.textContent =
+        setText(
+            el.flowHint,
             mode() === "long"
                 ? "Döngü tamamlandı, uzun moladasın."
                 : left <= 0
                 ? "Sıradaki mola uzun mola."
-                : "Uzun molaya " + left + " odak var.";
+                : "Uzun molaya " + left + " odak var."
+        );
     }
 
     function renderFocusTask() {
         var t = activeTask();
         el.ft.classList.toggle("has", !!t);
-        el.ftTitle.textContent = t ? t.title : db.tasks.length ? "Listeden bir görev seç" : "Bir görev ekle, pomodorolar ona yazılsın";
-        el.ftCount.textContent = t ? t.done + "/" + t.est + " 🍅" : "";
+        setText(el.ftTitle, t ? t.title : db.tasks.length ? "Listeden bir görev seç" : "Bir görev ekle, pomodorolar ona yazılsın");
+        setText(el.ftCount, t ? t.done + "/" + t.est + " 🍅" : "");
     }
 
     // Halka her karede değil, tik kaynağıyla (250 ms) çizilir ve yalnızca görünür
@@ -1009,11 +1057,11 @@
         if (!pip) return;
         var d = pip.document;
         var rem = remainingMs();
-        d.body.setAttribute("data-m", mode());
-        d.getElementById("pl").textContent = MODE_NAME[mode()] + (mode() === "focus" ? " " + focusNo(T.step) + "/" + S.interval : "");
-        d.getElementById("pt").textContent = fmt(Math.ceil(rem / 1000));
-        d.getElementById("pb").style.width = (T.total ? (1 - rem / T.total) * 100 : 0).toFixed(2) + "%";
-        d.getElementById("pp").textContent = T.running ? "Duraklat" : "Başlat";
+        setAttr(d.body, "data-m", mode());
+        setText(d.getElementById("pl"), MODE_NAME[mode()] + (mode() === "focus" ? " " + focusNo(T.step) + "/" + S.interval : ""));
+        setText(d.getElementById("pt"), fmt(Math.ceil(rem / 1000)));
+        d.getElementById("pb").style.width = (T.total ? (1 - rem / T.total) * 100 : 0).toFixed(1) + "%";
+        setText(d.getElementById("pp"), T.running ? "Duraklat" : "Başlat");
     }
 
     // ---------- Görevler ----------
@@ -1038,20 +1086,25 @@
                 '<button type="button" class="task-del" data-act="del" aria-label="Görevi sil"><svg><use href="#i-x" /></svg></button></li>';
         });
         taskList.innerHTML = html;
+        renderTaskMeta();
+    }
 
+    // Saate bağlı tek kısım tahmini bitiş; dakikada bir yalnızca bu yenilenir.
+    // (Listeyi yeniden kurmak, o sırada düzenlenen görev başlığını da silerdi.)
+    function renderTaskMeta() {
         var open = db.tasks.filter(function (t) {
             return !t.complete;
         });
-        $("tasksMeta").textContent = db.tasks.length ? open.length + " açık · " + (db.tasks.length - open.length) + " bitti" : "0 görev";
+        setText($("tasksMeta"), db.tasks.length ? open.length + " açık · " + (db.tasks.length - open.length) + " bitti" : "0 görev");
         var left = open.reduce(function (s, t) {
             return s + Math.max(0, t.est - t.done);
         }, 0);
         $("tasksFoot").hidden = !db.tasks.length;
         if (left > 0) {
             var mins = left * S.focus + (left - 1) * S.short + Math.floor((left - 1) / S.interval) * (S.long - S.short);
-            $("tasksEta").textContent = "Kalan " + left + " 🍅 · tahmini bitiş " + clock(Date.now() + mins * 60000);
+            setText($("tasksEta"), "Kalan " + left + " 🍅 · tahmini bitiş " + clock(Date.now() + mins * 60000));
         } else {
-            $("tasksEta").textContent = open.length ? "Tahminler doldu" : "Hepsi bitti 🎉";
+            setText($("tasksEta"), open.length ? "Tahminler doldu" : "Hepsi bitti 🎉");
         }
         renderFocusTask();
     }
@@ -1367,7 +1420,7 @@
         if (!c) return;
         silence();
         var go = function () {
-            ringing.push(buildAlarm(c.currentTime + 0.05, F.sound.value, clampNum(F.volume.value, 0, 1, 0.6)));
+            ring(buildAlarm(c.currentTime + 0.05, F.sound.value, clampNum(F.volume.value, 0, 1, 0.6)));
         };
         if (c.state === "running") go();
         else c.resume().then(go, function () {});
@@ -1488,8 +1541,11 @@
         } else if (k === "escape" && document.body.classList.contains("zen")) setZen(false);
     });
 
-    // Tarayıcılar sesi ancak bir dokunuştan sonra açar
+    // Tarayıcılar sesi ancak bir dokunuştan sonra açar. Yalnızca sayaç
+    // (ör. sayfa yenilendikten sonra) kendiliğinden sürüyorsa gerekir; başlatma ve
+    // ses deneme düğmeleri ses motorunu kendileri açar.
     function unlockAudio() {
+        if (!T.running) return;
         var c = ensureCtx();
         if (c && c.state === "running") onAudioReady();
     }
@@ -1510,7 +1566,7 @@
         document.addEventListener("visibilitychange", function () {
             tick();
             updateWake();
-            if (document.visibilityState === "visible" && ctx && ctx.state === "suspended") ctx.resume().then(onAudioReady, function () {});
+            if (document.visibilityState === "visible" && T.running && ctx && ctx.state === "suspended") ctx.resume().then(onAudioReady, function () {});
         });
         window.addEventListener("focus", tick);
         window.addEventListener("pageshow", tick);
@@ -1524,7 +1580,7 @@
             lastDay = k;
             renderStats();
         }
-        renderTasks();
+        renderTaskMeta();
     }, 60000);
 
     // =====================================================
