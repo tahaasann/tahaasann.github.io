@@ -654,6 +654,7 @@
             if (pending && audioOk() && left > 0.5 && Math.abs(pending.at - ctx.currentTime - left) > 0.25) schedulePending();
         }
         render();
+        drawProgress();
     }
 
     function start() {
@@ -755,7 +756,6 @@
         updateAmbient();
         updateWake();
         render(true);
-        kickFrame();
     }
 
     // =====================================================
@@ -894,28 +894,31 @@
         el.ftCount.textContent = t ? t.done + "/" + t.est + " 🍅" : "";
     }
 
+    // Halka her karede değil, tik kaynağıyla (250 ms) çizilir ve yalnızca görünür
+    // bir değişiklik (yarım pikselden fazla) olduğunda DOM'a yazılır. 25 dakikalık
+    // odakta halka saniyede ~0,6 px ilerler; kare başına çizim GPU'yu boşuna yorar.
+    var lastOffset = -1;
+    var lastCur = null;
+    var lastP = "";
     function drawProgress() {
         var rem = remainingMs();
         var frac = T.total > 0 ? Math.min(1, Math.max(0, rem / T.total)) : 1;
-        el.ringFg.style.strokeDashoffset = (C * (1 - frac)).toFixed(2);
-        var a = frac * Math.PI * 2 - Math.PI / 2;
-        el.ringHead.setAttribute("cx", (160 + Math.cos(a) * R).toFixed(2));
-        el.ringHead.setAttribute("cy", (160 + Math.sin(a) * R).toFixed(2));
-        el.ringHead.style.opacity = frac > 0.002 ? 1 : 0;
+        var offset = Math.round(C * (1 - frac) * 2) / 2;
+        if (offset !== lastOffset) {
+            lastOffset = offset;
+            el.ringFg.style.strokeDashoffset = offset.toFixed(1);
+            var a = frac * Math.PI * 2 - Math.PI / 2;
+            el.ringHead.setAttribute("cx", (160 + Math.cos(a) * R).toFixed(1));
+            el.ringHead.setAttribute("cy", (160 + Math.sin(a) * R).toFixed(1));
+            el.ringHead.style.opacity = frac > 0.002 ? 1 : 0;
+        }
         var cur = el.track.querySelector(".seg.current");
-        if (cur) cur.style.setProperty("--p", (1 - frac).toFixed(4));
-    }
-
-    var frameOn = false;
-    function frame() {
-        drawProgress();
-        if (T.running && document.visibilityState === "visible") requestAnimationFrame(frame);
-        else frameOn = false;
-    }
-    function kickFrame() {
-        if (frameOn || !T.running || document.visibilityState !== "visible") return;
-        frameOn = true;
-        requestAnimationFrame(frame);
+        var p = (1 - frac).toFixed(3);
+        if (cur && (cur !== lastCur || p !== lastP)) {
+            lastCur = cur;
+            lastP = p;
+            cur.style.setProperty("--p", p);
+        }
     }
 
     // ---------- Sekme simgesi: ilerleme halkası ----------
@@ -1506,7 +1509,6 @@
         }
         document.addEventListener("visibilitychange", function () {
             tick();
-            kickFrame();
             updateWake();
             if (document.visibilityState === "visible" && ctx && ctx.state === "suspended") ctx.resume().then(onAudioReady, function () {});
         });
@@ -1548,7 +1550,6 @@
     tick();
     render(true);
     startTicker();
-    kickFrame();
     if (T.running && resumed) $("audioHint").hidden = false;
 
     // Bir pomodoro bitince istatistik/görev görünümünü de tazele

@@ -154,19 +154,32 @@ button {
     height: 8px;
     border-radius: 50%;
     background: var(--m);
-    box-shadow: 0 0 0 0 rgba(var(--m-rgb), 0.6);
+    position: relative;
 }
 
-body.running .phase-dot {
+/* Nabız halkası yalnızca transform + opacity ile canlanır: her karede yeniden
+   boyama gerektirmez, tarayıcı bunu birleştiricide (compositor) yürütür. */
+.phase-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(var(--m-rgb), 0.55);
+    opacity: 0;
+}
+
+body.running .phase-dot::after {
     animation: pulse 1.8s ease-out infinite;
 }
 
 @keyframes pulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(var(--m-rgb), 0.55);
+        transform: scale(1);
+        opacity: 1;
     }
     100% {
-        box-shadow: 0 0 0 10px rgba(var(--m-rgb), 0);
+        transform: scale(3.5);
+        opacity: 0;
     }
 }
 
@@ -1407,7 +1420,7 @@ body.zen .time.long {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body.running .phase-dot,
+    body.running .phase-dot::after,
     body.paused .time {
         animation: none;
     }
