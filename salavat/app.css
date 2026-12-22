@@ -163,7 +163,50 @@ button svg,
     background: var(--card-2);
 }
 
+.bar-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.sort-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 44px;
+    padding: 0 14px 0 11px;
+    border-radius: 14px;
+    color: var(--text-2);
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 15px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.sort-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.sort-btn:active {
+    background: var(--card-2);
+}
+
+.sorting .sort-btn {
+    padding: 0 20px;
+    color: #2a1d02;
+    background: linear-gradient(180deg, #f2d68b, #d9ae4c);
+    border-color: transparent;
+}
+
+.sorting #settingsBtn,
+.sorting .add-btn,
+.sorting .foot-note {
+    display: none;
+}
+
 .scroll {
+    position: relative;
     flex: 1;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -335,6 +378,58 @@ button svg,
     font-weight: 500;
     letter-spacing: 0;
     color: var(--muted);
+}
+
+/* ---------- Sıralama modu ---------- */
+.sorting .counter-card:active {
+    transform: none;
+    background: var(--card);
+}
+
+.drag-handle {
+    flex-shrink: 0;
+    align-self: stretch;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    margin: -16px -16px -16px 0;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none; /* tutamaçta kaydırma değil sürükleme olsun */
+    -webkit-touch-callout: none;
+}
+
+.drag-handle svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Sürüklerken diğer kartlar yumuşakça yer açar */
+.counter-list.dragging li,
+.counter-list li.settling {
+    transition: transform 0.18s ease;
+}
+
+.counter-list li.dragged,
+.counter-list li.settling {
+    position: relative;
+    z-index: 2;
+}
+
+.counter-list.dragging li.dragged {
+    transition: none;
+}
+
+.counter-list li.dragged .counter-card,
+.counter-list li.settling .counter-card {
+    background: #17372b;
+    border-color: rgba(231, 196, 109, 0.5);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+}
+
+.dragged .drag-handle {
+    color: var(--gold);
+    cursor: grabbing;
 }
 
 .add-btn {
@@ -1045,6 +1140,16 @@ button svg,
     font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
+}
+
+/* Dar ekranda sıralama düğmesi yalnızca simge */
+@media (max-width: 350px) {
+    .screen:not(.sorting) .sort-btn {
+        padding: 0 11px;
+    }
+    .screen:not(.sorting) .sort-btn span {
+        display: none;
+    }
 }
 
 /* Küçük ekran (iPhone SE / 7 yatay alan) */

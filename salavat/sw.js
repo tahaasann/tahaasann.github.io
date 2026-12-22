@@ -1,7 +1,7 @@
 /* Salavat — çevrimdışı çalışma için service worker.
    Uygulama dosyaları önbellekten anında açılır, arka planda güncellenir.
    Yeni sürüm yayınlarken VERSION değerini artır. */
-var VERSION = "salavat-v1";
+var VERSION = "salavat-v2";
 var ASSETS = [
     "./",
     "./index.html",

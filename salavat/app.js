@@ -43,6 +43,8 @@
         mute: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
         info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
         warn: '<svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+        sort: '<svg viewBox="0 0 24 24"><path d="M8 20V4M4 8l4-4 4 4"/><path d="M16 4v16M12 16l4 4 4-4"/></svg>',
+        grip: '<svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
         shareIos: '<svg class="share-ico" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>'
     };
 
@@ -301,6 +303,10 @@
     var listScreen = $("listScreen");
     var counterScreen = $("counterScreen");
     var counterList = $("counterList");
+    var listScroll = $("listScroll");
+    var sortBtn = $("sortBtn");
+    var sorting = false; // sıralama modu açık mı
+    var drag = null; // süren sürükleme
     var tapZone = $("tapZone");
     var countValue = $("countValue");
     var countSub = $("countSub");
@@ -317,6 +323,13 @@
 
     // ---------- Liste ekranı ----------
     function renderList() {
+        dropDrag(); // liste yeniden kurulurken yarım kalan sürükleme geçersizdir
+        if (state.counters.length < 2) sorting = false;
+        listScreen.classList.toggle("sorting", sorting);
+        sortBtn.hidden = state.counters.length < 2;
+        sortBtn.innerHTML = sorting ? "Bitti" : ICON.sort + "<span>Sırala</span>";
+        sortBtn.setAttribute("aria-label", sorting ? "Sıralamayı bitir" : "Zikirleri sırala");
+
         var tk = todayKey();
         var todayTotal = 0;
         state.counters.forEach(function (c) {
@@ -330,6 +343,7 @@
                 month: "long"
             });
         } catch (e) {}
+        if (sorting) $("todayLabel").textContent = "Sağdaki çizgilerden sürükle";
 
         $("summary").innerHTML =
             '<div class="summary-item"><b>' +
@@ -350,8 +364,11 @@
             if (t) meta.push("Hedef " + fmt(t));
             if (t && c.count >= t) meta.push(fmt(Math.floor(c.count / t)) + " tur");
             meta.push("Bugün " + fmt(today));
+            var tag = sorting ? "div" : "button";
             html +=
-                '<li><button class="counter-card" data-id="' +
+                "<li><" +
+                tag +
+                ' class="counter-card" data-id="' +
                 esc(c.id) +
                 '" style="--c:' +
                 colorOf(c) +
@@ -369,17 +386,176 @@
                 '</div><div class="card-meta">' +
                 esc(meta.join(" · ")) +
                 "</div></div>" +
-                '<div class="card-count">' +
-                fmt(c.count) +
-                "<small>toplam</small></div></button></li>";
+                (sorting
+                    ? '<button class="drag-handle" aria-label="' +
+                      esc(c.name) +
+                      ', sırasını değiştir (yukarı ve aşağı ok tuşları)">' +
+                      ICON.grip +
+                      "</button>"
+                    : '<div class="card-count">' + fmt(c.count) + "<small>toplam</small></div>") +
+                "</" +
+                tag +
+                "></li>";
         });
         counterList.innerHTML = html;
         renderHint();
     }
 
     counterList.addEventListener("click", function (e) {
+        if (sorting) return;
         var b = e.target.closest(".counter-card");
         if (b) openCounter(b.getAttribute("data-id"));
+    });
+
+    // ---------- Sıralama ----------
+    // Sürüklerken DOM'a dokunulmaz, kartlar yalnızca transform ile kayar: yakalanan
+    // öğeyi DOM'da taşımak iOS'ta parmağı izlemeyi keser. Sıra bırakınca yazılır.
+    function moveCounter(from, to) {
+        state.counters.splice(to, 0, state.counters.splice(from, 1)[0]);
+        commit();
+        var li = counterList.children[from];
+        counterList.insertBefore(li, counterList.children[to > from ? to + 1 : to] || null);
+        return li;
+    }
+
+    function startDrag(e, handle) {
+        var li = handle.closest("li");
+        var items = [].slice.call(counterList.children).map(function (el) {
+            return { el: el, top: el.offsetTop, h: el.offsetHeight };
+        });
+        var from = items.findIndex(function (it) {
+            return it.el === li;
+        });
+        drag = {
+            pointer: e.pointerId,
+            items: items,
+            from: from,
+            to: from,
+            gap: items[1].top - items[0].top - items[0].h,
+            y: e.clientY,
+            startY: e.clientY,
+            startScroll: listScroll.scrollTop,
+            dy: 0,
+            raf: 0
+        };
+        handle.setPointerCapture(e.pointerId);
+        counterList.classList.add("dragging");
+        li.classList.add("dragged");
+        buzz(8);
+    }
+
+    function updateDrag() {
+        var items = drag.items;
+        var me = items[drag.from];
+        var last = items[items.length - 1];
+        var dy = drag.y - drag.startY + listScroll.scrollTop - drag.startScroll;
+        dy = Math.max(items[0].top - me.top, Math.min(last.top + last.h - me.top - me.h, dy));
+        drag.dy = dy;
+        var to = drag.from;
+        items.forEach(function (it, i) {
+            var mid = it.top + it.h / 2;
+            if (i < drag.from && me.top + dy < mid) to = Math.min(to, i);
+            if (i > drag.from && me.top + dy + me.h > mid) to = i;
+        });
+        if (to !== drag.to) buzz(8);
+        drag.to = to;
+        var shift = me.h + drag.gap;
+        items.forEach(function (it, i) {
+            var y = 0;
+            if (i === drag.from) y = dy;
+            else if (i > drag.from && i <= to) y = -shift;
+            else if (i < drag.from && i >= to) y = shift;
+            it.el.style.transform = y ? "translateY(" + y + "px)" : "";
+        });
+    }
+
+    // Parmak listenin üst/alt kenarına yaklaşınca liste kendiliğinden kayar
+    function autoScroll() {
+        if (!drag) return;
+        drag.raf = 0;
+        var r = listScroll.getBoundingClientRect();
+        var edge = 64;
+        var over = drag.y < r.top + edge ? drag.y - r.top - edge : Math.max(0, drag.y - r.bottom + edge);
+        if (!over) return;
+        var before = listScroll.scrollTop;
+        listScroll.scrollTop = before + Math.max(-12, Math.min(12, over / 5));
+        if (listScroll.scrollTop === before) return;
+        updateDrag();
+        drag.raf = requestAnimationFrame(autoScroll);
+    }
+
+    function dropDrag() {
+        if (!drag) return null;
+        var d = drag;
+        drag = null;
+        cancelAnimationFrame(d.raf);
+        counterList.classList.remove("dragging");
+        d.items.forEach(function (it) {
+            it.el.classList.remove("dragged");
+            it.el.style.transform = "";
+        });
+        return d;
+    }
+
+    function endDrag(keep) {
+        var d = dropDrag();
+        if (!d) return;
+        var me = d.items[d.from];
+        if (keep && d.to !== d.from) moveCounter(d.from, d.to);
+        // Bırakılan kart, bırakıldığı yerden yeni yerine kayarak otursun
+        var li = me.el;
+        li.style.transform = "translateY(" + (me.top + d.dy - li.offsetTop) + "px)";
+        void li.offsetWidth;
+        li.classList.add("settling");
+        li.style.transform = "";
+        setTimeout(function () {
+            li.classList.remove("settling");
+        }, 200);
+    }
+
+    counterList.addEventListener("pointerdown", function (e) {
+        var handle = e.target.closest(".drag-handle");
+        if (!handle || drag || e.button !== 0) return;
+        e.preventDefault();
+        startDrag(e, handle);
+    });
+    counterList.addEventListener("pointermove", function (e) {
+        if (!drag || e.pointerId !== drag.pointer) return;
+        drag.y = e.clientY;
+        updateDrag();
+        if (!drag.raf) drag.raf = requestAnimationFrame(autoScroll);
+    });
+    counterList.addEventListener("pointerup", function (e) {
+        if (drag && e.pointerId === drag.pointer) endDrag(true);
+    });
+    ["pointercancel", "lostpointercapture"].forEach(function (type) {
+        counterList.addEventListener(type, function (e) {
+            if (drag && e.pointerId === drag.pointer) endDrag(false);
+        });
+    });
+
+    counterList.addEventListener("keydown", function (e) {
+        var handle = e.target.closest(".drag-handle");
+        var step = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+        if (!handle || !step || drag) return;
+        e.preventDefault();
+        var from = [].indexOf.call(counterList.children, handle.closest("li"));
+        var to = from + step;
+        if (to < 0 || to >= state.counters.length) return;
+        moveCounter(from, to).scrollIntoView({ block: "nearest" });
+        handle.focus();
+        toast(state.counters[to].name + ": " + (to + 1) + ". sıra");
+    });
+
+    function setSorting(on) {
+        sorting = on;
+        renderList();
+    }
+    sortBtn.addEventListener("click", function () {
+        setSorting(!sorting);
+    });
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && sorting && !drag) setSorting(false);
     });
 
     // ---------- Kurulum ipucu ----------
